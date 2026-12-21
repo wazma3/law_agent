@@ -4,6 +4,7 @@ from datetime import date
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
+import socket
 from threading import Timer
 from urllib.parse import urlparse, unquote
 import webbrowser
@@ -53,7 +54,14 @@ class Handler(BaseHTTPRequestHandler):
             n = int(self.headers.get('Content-Length','0'))
             if not 1 <= n <= 1_200_000:
                 return self.reply(413, {'error':'请求为空或超过 1.2 MB。'})
-            p = json.loads(self.rfile.read(n))
+            self.connection.settimeout(5)
+            body = bytearray()
+            while len(body) < n:
+                chunk = self.rfile.read(min(65536, n-len(body)))
+                if not chunk:
+                    return self.reply(400, {'error':'请求体未完整发送。'})
+                body.extend(chunk)
+            p = json.loads(body)
             if not isinstance(p, dict) or not all(isinstance(p.get(k,''), str) for k in ('question','material','scope','as_of','label')):
                 raise ValueError
             for key in ('question','material','scope','as_of','label'):
@@ -68,9 +76,15 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(400, {'error':'请输入 1 至 4000 字的问题。'})
             if len(material)>50000:
                 return self.reply(413, {'error':'材料超过 5 万字，请分段提交。'})
-            if scope not in ('public','demo_case_a') or (day and date.fromisoformat(day)>date.today()):
+            if scope not in ('public','demo_case_a'):
                 raise ValueError
-        except (ValueError, RecursionError):
+            if day:
+                parsed_day = date.fromisoformat(day)
+                if parsed_day.isoformat() != day or parsed_day > date.today():
+                    raise ValueError
+        except socket.timeout:
+            return self.reply(408, {'error':'读取请求超时，请重新提交。'})
+        except (ValueError, RecursionError, UnicodeError):
             return self.reply(400, {'error':'请检查 JSON、资料范围及日期，日期不能晚于今天。'})
         try:
             report = make_run(q,'本机演示用户',scope,material=material,as_of=day,label=label)

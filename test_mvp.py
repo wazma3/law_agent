@@ -1,6 +1,7 @@
 """python -B -m unittest -v；无需模型或网络服务。"""
 import http.client
 import json
+import socket
 import threading
 import unittest
 from urllib.parse import quote
@@ -124,10 +125,22 @@ class API(unittest.TestCase):
         self.assertEqual(json.loads(body)['results']['case']['state'],'success')
 
     def test_fields(self):
-        for p in [[],{'question':None},{'question':'   '},{'question':'x','as_of':'not-a-date'}, {'question':'x','scope':'none'}]:
+        for p in [[],{'question':None},{'question':'   '},{'question':'x','as_of':'not-a-date'}, {'question':'x','as_of':'2021-02-30'}, {'question':'x','scope':'none'}]:
             self.assertEqual(self.call('/api/analyze',p)[0],400)
+        self.assertEqual(self.call('/api/analyze',{'question':'x','as_of':'2021-01-01'})[0],200)
         self.assertEqual(self.call('/api/analyze',{'question':'x','material':'X'*50001})[0],413)
         self.assertEqual(self.call('/api/analyze',{'question':'x'*50000})[0],413)
+
+    def test_truncated_body_returns_400(self):
+        host,port=self.server.server_address
+        conn=socket.create_connection((host,port),timeout=3)
+        try:
+            conn.sendall(b'POST /api/analyze HTTP/1.1\r\nHost: localhost\r\nContent-Type: application/json\r\nContent-Length: 20\r\nConnection: close\r\n\r\n{"question":"x"}')
+            conn.shutdown(socket.SHUT_WR)
+            response=conn.recv(4096)
+            self.assertIn(b'400 Bad Request',response)
+        finally:
+            conn.close()
 
     def test_response_security_headers(self):
         c = http.client.HTTPConnection(*self.server.server_address,timeout=5)
