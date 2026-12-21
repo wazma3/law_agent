@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="980" viewBox="0 0 1600 980" role="img" aria-labelledby="title desc">
+  <title id="title">据理法律研究协作工作台界面预览</title>
+  <desc id="desc">展示法律研究问题输入、依赖编排路径和带来源的领域结果。</desc>
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#0b2530" flood-opacity=".12"/></filter>
+    <linearGradient id="navy" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#172d38"/><stop offset="1" stop-color="#274d59"/></linearGradient>
+    <style>
+      .sans{font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif}.serif{font-family:"Noto Serif SC","Songti SC",serif}.ink{fill:#1d2c31}.muted{fill:#687477}.white{fill:#fffefa}.small{font-size:16px}.tiny{font-size:13px}.label{font-size:18px;font-weight:700}.body{font-size:16px}.line{stroke:#d9ddd7;stroke-width:1}.teal{fill:#226e69}.teal-bg{fill:#e4efea}.gold-bg{fill:#f3eddf}.red-bg{fill:#f5e9e4}
+    </style>
+  </defs>
+  <rect width="1600" height="980" fill="#f3f1e9"/>
+  <rect x="42" y="34" width="1516" height="912" rx="5" fill="#fffefa" filter="url(#shadow)"/>
+  <rect x="42" y="34" width="220" height="912" rx="5" fill="url(#navy)"/>
+  <text x="76" y="94" class="serif white" font-size="28" letter-spacing="5">据理</text>
+  <text x="76" y="120" class="sans" fill="#aebcba" font-size="13">法律研究协作工作台</text>
+  <line x1="76" y1="150" x2="226" y2="150" stroke="#45616a"/>
+  <text x="78" y="188" class="sans" fill="#aeb9b7" font-size="13">工作空间</text>
+  <rect x="68" y="208" width="166" height="48" rx="2" fill="#2b4c55" stroke="#41606a"/>
+  <rect x="84" y="227" width="8" height="8" fill="#d6bc87" transform="rotate(45 88 231)"/>
+  <text x="105" y="235" class="sans white" font-size="15">研究任务</text>
+  <line x1="76" y1="820" x2="226" y2="820" stroke="#45616a"/>
+  <circle cx="84" cy="853" r="5" fill="#83b49f"/>
+  <text x="99" y="858" class="sans" fill="#b8c7c1" font-size="13">本地服务已就绪</text>
+  <text x="78" y="884" class="sans" fill="#aebcba" font-size="12">资料只在本机处理</text>
+  <rect x="262" y="34" width="1296" height="52" fill="#fffefa"/>
+  <line x1="262" y1="86" x2="1558" y2="86" class="line"/>
+  <text x="296" y="67" class="sans muted" font-size="13">工作台　/　研究任务</text>
+  <rect x="1390" y="49" width="130" height="26" rx="13" fill="#f8f8f2" stroke="#d9ddd7"/>
+  <text x="1455" y="67" text-anchor="middle" class="sans muted" font-size="12">本机演示环境</text>
+  <text x="300" y="144" class="serif ink" font-size="34">让证据带着任务往下走</text>
+  <text x="300" y="176" class="sans muted" font-size="16">拆分法律研究问题，按依赖关系执行，并沿结果回到原文。</text>
+  <text x="1490" y="140" text-anchor="end" class="sans teal" font-size="14">◇ 离线演示</text>
+  <text x="1490" y="166" text-anchor="end" class="sans muted" font-size="13">规则代理 · 17 条示例语料 · 不连接外部模型</text>
+  <line x1="300" y1="204" x2="1518" y2="204" class="line"/>
+  <!-- input panel -->
+  <rect x="300" y="228" width="480" height="502" fill="#fffefa" stroke="#d9ddd7"/>
+  <rect x="300" y="228" width="480" height="4" fill="#226e69"/>
+  <text x="325" y="270" class="serif ink" font-size="22">新建研究任务</text>
+  <text x="755" y="268" text-anchor="end" class="sans muted" font-size="12">输入问题，选择资料范围</text>
+  <text x="325" y="306" class="sans ink label">研究问题</text>
+  <rect x="325" y="322" width="430" height="88" fill="#fff" stroke="#cdd5d0"/>
+  <text x="343" y="351" class="sans ink body">审阅采购合同延期交付责任，</text>
+  <text x="343" y="380" class="sans ink body">并查找民法典条文和类案。</text>
+  <rect x="325" y="431" width="270" height="38" fill="#fff" stroke="#d9ddd7"/>
+  <text x="343" y="456" class="sans ink small">公开法律资料　⌄</text>
+  <rect x="604" y="431" width="151" height="38" fill="#226e69"/>
+  <text x="679" y="456" text-anchor="middle" class="sans white small">开始分析</text>
+  <line x1="325" y1="496" x2="755" y2="496" stroke="#e4e6df"/>
+  <text x="325" y="530" class="sans ink label">案件材料</text>
+  <text x="755" y="530" text-anchor="end" class="sans teal tiny">清空</text>
+  <rect x="325" y="544" width="430" height="101" fill="#fbfbf7" stroke="#cdd5d0"/>
+  <text x="342" y="568" class="sans ink tiny">设备采购合同（虚构示例）</text>
+  <text x="342" y="591" class="sans muted tiny">第二条 乙方应于 2025 年 6 月 30 日前交付设备。</text>
+  <text x="342" y="614" class="sans muted tiny">第四条 每逾期一日按未交付部分价款的 0.05% 支付违约金。</text>
+  <text x="325" y="671" class="sans muted" font-size="12">材料仅随本次请求发送，不写入语料</text>
+  <text x="755" y="671" text-anchor="end" class="sans muted" font-size="12">124 / 50,000 字</text>
+  <rect x="325" y="688" width="130" height="27" fill="#f8faf6" stroke="#d5ded8"/>
+  <text x="390" y="706" text-anchor="middle" class="sans teal tiny">选择文本文件</text>
+  <!-- result panel -->
+  <rect x="797" y="228" width="721" height="502" fill="#fffefa" stroke="#d9ddd7"/>
+  <text x="822" y="270" class="serif ink" font-size="22">任务结果</text>
+  <text x="822" y="293" class="sans muted" font-size="12">编号 7f4a92　·　2026-12-21　·　公开法律资料　·　18.4 ms</text>
+  <rect x="1395" y="247" width="100" height="28" fill="#fff" stroke="#d9ddd7"/>
+  <text x="1445" y="266" text-anchor="middle" class="sans muted" font-size="11">复制结果 JSON</text>
+  <line x1="797" y1="312" x2="1518" y2="312" class="line"/>
+  <rect x="797" y="313" width="721" height="77" fill="#f8f8f2"/>
+  <text x="822" y="337" class="sans muted" font-size="12">主控识别：合同与材料审阅、法律法规、案例分析</text>
+  <rect x="822" y="351" width="147" height="25" class="teal-bg"/>
+  <text x="895" y="368" text-anchor="middle" class="sans teal" font-size="11">合同审阅 · 完成</text>
+  <text x="981" y="368" class="sans muted" font-size="14">›</text>
+  <rect x="1001" y="351" width="126" height="25" class="teal-bg"/>
+  <text x="1064" y="368" text-anchor="middle" class="sans teal" font-size="11">法规 · 完成</text>
+  <text x="1139" y="368" class="sans muted" font-size="14">›</text>
+  <rect x="1158" y="351" width="126" height="25" class="teal-bg"/>
+  <text x="1221" y="368" text-anchor="middle" class="sans teal" font-size="11">类案 · 完成</text>
+  <rect x="822" y="409" width="650" height="52" fill="#f6f1e9" stroke="#eaded0"/>
+  <rect x="822" y="409" width="3" height="52" fill="#a34d3f"/>
+  <text x="839" y="431" class="sans ink" font-size="12">材料 [D04]：定位到第 4 条，包含逾期交付违约金与累计责任上限。</text>
+  <text x="839" y="450" class="sans muted" font-size="11">合同原文只作线索定位；法规与类案结果保留来源和限制说明。</text>
+  <text x="822" y="492" class="serif ink" font-size="17">领域结果与证据</text>
+  <text x="1472" y="491" text-anchor="end" class="sans muted" font-size="11">4 条引用</text>
+  <rect x="822" y="507" width="315" height="174" fill="#fff" stroke="#d9ddd7"/>
+  <text x="839" y="532" class="sans ink" font-weight="700" font-size="13">合同与材料审阅</text>
+  <rect x="1057" y="517" width="62" height="22" class="teal-bg"/>
+  <text x="1088" y="532" text-anchor="middle" class="sans teal" font-size="10">完成</text>
+  <text x="839" y="559" class="sans muted" font-size="11">定位到 3 处材料。核对主题：延期交付、违约金。</text>
+  <line x1="839" y1="575" x2="1120" y2="575" stroke="#e5e7e2"/>
+  <text x="839" y="598" class="sans ink" font-size="11">第 4 行 / 第四条</text>
+  <text x="839" y="620" class="sans muted" font-size="10">仅本次请求 · 虚构合同</text>
+  <text x="839" y="646" class="sans ink" font-size="10">每逾期一日按未交付部分价款的 0.05%…</text>
+  <rect x="1157" y="507" width="315" height="174" fill="#fff" stroke="#d9ddd7"/>
+  <text x="1174" y="532" class="sans ink" font-weight="700" font-size="13">法律法规</text>
+  <rect x="1393" y="517" width="62" height="22" class="teal-bg"/>
+  <text x="1424" y="532" text-anchor="middle" class="sans teal" font-size="10">完成</text>
+  <text x="1174" y="559" class="sans muted" font-size="11">以下是相关候选，不是适用结论。</text>
+  <line x1="1174" y1="575" x2="1455" y2="575" stroke="#e5e7e2"/>
+  <text x="1174" y="598" class="sans ink" font-size="11">第 577 条</text>
+  <text x="1174" y="620" class="sans teal" font-size="10">最高人民法院官网 · 2020 年通过</text>
+  <text x="1174" y="646" class="sans ink" font-size="10">不履行合同义务或者履行不符合约定…</text>
+  <!-- lower cards -->
+  <text x="300" y="786" class="serif ink" font-size="21">协作领域</text>
+  <text x="1518" y="786" text-anchor="end" class="sans muted" font-size="12">主控根据问题选择参与范围</text>
+  <line x1="300" y1="800" x2="1518" y2="800" class="line"/>
+  <rect x="300" y="820" width="280" height="82" fill="#fffefa" stroke="#d9ddd7"/>
+  <rect x="598" y="820" width="280" height="82" fill="#fffefa" stroke="#d9ddd7"/>
+  <rect x="896" y="820" width="280" height="82" fill="#fffefa" stroke="#d9ddd7"/>
+  <rect x="1194" y="820" width="324" height="82" fill="#eaeee7" stroke="#d9ddd7"/>
+  <text x="322" y="849" class="serif teal" font-size="21">约</text><text x="356" y="847" class="sans ink" font-weight="700" font-size="14">合同与材料</text><text x="356" y="871" class="sans muted" font-size="11">定位原文、事实线索和待核主题</text>
+  <text x="620" y="849" class="serif teal" font-size="21">律</text><text x="654" y="847" class="sans ink" font-weight="700" font-size="14">法律法规</text><text x="654" y="871" class="sans muted" font-size="11">精确条号与相关条文候选</text>
+  <text x="918" y="849" class="serif teal" font-size="21">案</text><text x="952" y="847" class="sans ink" font-weight="700" font-size="14">案例分析</text><text x="952" y="871" class="sans muted" font-size="11">虚构对照材料，不预测结果</text>
+  <text x="1218" y="847" class="serif ink" font-size="17">范围与边界</text><text x="1218" y="871" class="sans teal" font-size="11">先过滤，再检索 · 不构成法律意见</text>
+</svg>

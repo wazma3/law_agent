@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="760" viewBox="0 0 1600 760" role="img" aria-labelledby="title desc">
+  <title id="title">据理任务编排架构图</title>
+  <desc id="desc">从问题与材料开始，经主控路由和四个领域代理，经过检索前过滤，输出可回溯的证据结果。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 Z" fill="#48736f"/></marker>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#0b2530" flood-opacity=".11"/></filter>
+    <style>
+      .sans{font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif}.serif{font-family:"Noto Serif SC","Songti SC",serif}.ink{fill:#1d2c31}.muted{fill:#687477}.title{font-size:31px}.head{font-size:20px;font-weight:700}.body{font-size:15px}.tiny{font-size:12px}.node{fill:#fffefa;stroke:#d9ddd7;stroke-width:2}.accent{fill:#e4efea;stroke:#b8d4c8;stroke-width:2}.dark{fill:#172d38;stroke:#172d38;stroke-width:2}.result{fill:#f6f1e9;stroke:#e2cdbc;stroke-width:2}.arrow{stroke:#48736f;stroke-width:3;fill:none;marker-end:url(#arrow)}.dashed{stroke:#8c9b98;stroke-width:2;stroke-dasharray:8 7;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1600" height="760" fill="#f3f1e9"/>
+  <text x="80" y="74" class="serif ink title">据理的任务编排与证据链</text>
+  <text x="80" y="108" class="sans muted body">把一个研究问题拆成可追踪的任务，并让每个结果回到来源和限制说明。</text>
+  <rect x="80" y="149" width="220" height="135" rx="4" class="dark" filter="url(#shadow)"/>
+  <text x="190" y="190" text-anchor="middle" class="serif" fill="#e9dfc5" font-size="25">输入</text>
+  <text x="190" y="223" text-anchor="middle" class="sans" fill="#eef2ed" font-size="15">问题 + 可选材料</text>
+  <text x="190" y="250" text-anchor="middle" class="sans" fill="#aebcba" font-size="12">合同、条文或流程问题</text>
+  <path d="M300 216 H370" class="arrow"/>
+  <rect x="370" y="149" width="270" height="135" rx="4" class="accent" filter="url(#shadow)"/>
+  <text x="505" y="190" text-anchor="middle" class="serif ink" font-size="23">主控路由</text>
+  <text x="505" y="223" text-anchor="middle" class="sans ink body">识别领域 · 建立依赖</text>
+  <text x="505" y="250" text-anchor="middle" class="sans muted tiny">按阶段调度；保留失败和阻断状态</text>
+  <path d="M640 216 H722" class="arrow"/>
+  <rect x="722" y="149" width="270" height="135" rx="4" class="node" filter="url(#shadow)"/>
+  <text x="857" y="190" text-anchor="middle" class="serif ink" font-size="23">检索前过滤</text>
+  <text x="857" y="223" text-anchor="middle" class="sans ink body">范围 + 日期 + 法源</text>
+  <text x="857" y="250" text-anchor="middle" class="sans muted tiny">先限制可见语料，再进入召回</text>
+  <path d="M992 216 H1070" class="arrow"/>
+  <rect x="1070" y="149" width="440" height="135" rx="4" class="result" filter="url(#shadow)"/>
+  <text x="1290" y="190" text-anchor="middle" class="serif ink" font-size="23">可回溯结果</text>
+  <text x="1290" y="223" text-anchor="middle" class="sans ink body">状态 · 原文 · 来源 · 版本 · 限制</text>
+  <text x="1290" y="250" text-anchor="middle" class="sans muted tiny">候选不是结论；没有证据就明确显示</text>
+  <!-- agents -->
+  <text x="370" y="356" class="serif ink" font-size="21">领域代理</text>
+  <text x="370" y="384" class="sans muted tiny">独立任务可并行；依赖任务等上游材料线索完成</text>
+  <path d="M505 284 V405" class="dashed"/>
+  <path d="M505 405 H405 V438" class="arrow"/>
+  <path d="M505 405 H650 V438" class="arrow"/>
+  <path d="M505 405 H895 V438" class="arrow"/>
+  <path d="M505 405 H1140 V438" class="arrow"/>
+  <rect x="370" y="438" width="220" height="130" rx="4" class="node"/>
+  <rect x="370" y="438" width="7" height="130" fill="#226e69"/>
+  <text x="396" y="475" class="serif ink" font-size="20">合同与材料审阅</text>
+  <text x="396" y="510" class="sans ink body">定位条款与事实</text>
+  <text x="396" y="538" class="sans muted tiny">输出可传递争点</text>
+  <rect x="615" y="438" width="220" height="130" rx="4" class="node"/>
+  <rect x="615" y="438" width="7" height="130" fill="#226e69"/>
+  <text x="641" y="475" class="serif ink" font-size="20">法律法规</text>
+  <text x="641" y="510" class="sans ink body">精确条号与候选</text>
+  <text x="641" y="538" class="sans muted tiny">法名、条号、时间匹配</text>
+  <rect x="860" y="438" width="220" height="130" rx="4" class="node"/>
+  <rect x="860" y="438" width="7" height="130" fill="#226e69"/>
+  <text x="886" y="475" class="serif ink" font-size="20">案例分析</text>
+  <text x="886" y="510" class="sans ink body">对照相似争点</text>
+  <text x="886" y="538" class="sans muted tiny">虚构案例，不预测结果</text>
+  <rect x="1105" y="438" width="220" height="130" rx="4" class="node"/>
+  <rect x="1105" y="438" width="7" height="130" fill="#226e69"/>
+  <text x="1131" y="475" class="serif ink" font-size="20">诉讼流程</text>
+  <text x="1131" y="510" class="sans ink body">阶段与材料清单</text>
+  <text x="1131" y="538" class="sans muted tiny">按实际机构通知核对</text>
+  <!-- dependencies -->
+  <path d="M590 503 H615" class="dashed"/>
+  <path d="M590 524 C650 625, 790 625, 860 524" class="dashed"/>
+  <text x="625" y="620" class="sans muted tiny">可核实争点</text>
+  <text x="390" y="637" class="sans muted tiny">材料失败 → 下游依赖任务阻断</text>
+  <path d="M505 568 V666 H1290 V284" class="arrow"/>
+  <path d="M725 568 V666" class="arrow"/>
+  <path d="M970 568 V666" class="arrow"/>
+  <path d="M1215 568 V666" class="arrow"/>
+  <rect x="370" y="679" width="1140" height="48" rx="3" fill="#eaece5" stroke="#d9ddd7"/>
+  <text x="940" y="709" text-anchor="middle" class="sans ink body">关键取舍：确定性规则优先保证可演示、可测试、可解释；真实生产能力需要独立的数据授权、模型评测与权限系统。</text>
+</svg>
