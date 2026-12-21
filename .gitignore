@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local environments and tooling
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+
+# Local files and runtime output
+*.log
+.DS_Store
+Thumbs.db
+
+# Interview preparation notes are private and not part of the demo
+knowledge/
