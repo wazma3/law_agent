@@ -27,3 +27,36 @@ jobs:
         run: python -B -m unittest -v
       - name: Run retrieval evaluation
         run: python -B evaluate_retrieval.py --k 5
+      - name: Check migrations twice without binding a port
+        run: |
+          python -B -m app --check
+          python -B server.py --check
+      - name: Check browser script syntax
+        run: |
+          python -c "from pathlib import Path; print(Path('index.html').read_text().split('<script>')[1].split('</script>')[0])" | node --check
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and verify the non-root container
+        run: |
+          docker compose config --quiet
+          docker compose up --build --wait --wait-timeout 90
+          docker compose exec -T app python -m app --check
+          docker compose exec -T app test ! -e /app/knowledge
+      - if: always()
+        run: docker compose down
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exercise browser workflow with temporary data
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" --ignore-scripts --no-audit playwright-core@1.52.0
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" CHROME_BIN="$(which google-chrome)" node tests/workbench.cjs

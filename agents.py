@@ -24,7 +24,7 @@ def classify(q, material=''):
     review = bool(material.strip() or re.search('审阅|审查|这份|本合同|合同条款|检查合同|合同风险|上传|提取|分析合同|合同纠纷|梳理条款|根据合同|合同审|合同中|合同第',q))
     if review:
         domains.append('contract')
-    if re.search('法规|法律|法条|法定|司法解释|民法典|依据|诉讼时效', q) or (ARTICLE.search(q) and not review):
+    if re.search('法规|法律|法条|法定|司法解释|民法典|依据|诉讼时效', q) or ARTICLE.search(re.sub(r'(?:合同|协议)(?:的)?第'+NUM+r'条', '', q)):
         domains.append('law')
     if re.search('类案|案例|裁判|判例|类似案件|相似案件|判决|胜诉',q):
         domains.append('case')
@@ -84,6 +84,25 @@ def review(q, text, label):
     return result('success',summary,refs,'逐行扫描与条款定位',focus=focuses)
 
 
+def review_bundle(q, files):
+    """Keep clause references and line numbers local to each source document."""
+    refs, topics, unlocated = [], [], []
+    for number, item in enumerate(files, 1):
+        part = review(q, item['text'], item['name'])
+        if not part['evidence']:
+            unlocated.append(item['name'])
+        for ref in part['evidence']:
+            refs.append(dict(ref, id=f'D{len(refs)+1:02}', document=number))
+        topics.extend(part.get('focus', []))
+    if not refs:
+        return result('no_evidence', '未定位到相关材料。请核对原文或补充争点。')
+    focus = list(dict.fromkeys(topics))
+    text = f'共 {len(files)} 份材料，定位 {len(refs)} 处。核对主题：' + '、'.join(focus) + '。'
+    if unlocated:
+        text += '未定位相关段落：' + '、'.join(unlocated) + '。'
+    return result('success', text + '各文件单独定位，不认定违约事实。', refs, '逐文件条款定位', focus=focus)
+
+
 def research(name, q, focus, pool):
     if name=='law':
         # ‘合同第四条’属于材料定位，不可被当成法条号。
@@ -122,13 +141,13 @@ def research(name, q, focus, pool):
 
 
 def make_run(q, user='演示律师', scope='public', injected_fail=None, material='',
-             as_of='', label='本次材料'):
+             as_of='', label='本次材料', files=None):
     started = perf_counter()
     day = (date.fromisoformat(as_of) if as_of else date.today()).isoformat()
     if scope not in ('public','demo_case_a'):
         raise ValueError('请选择有效的演示范围')
     pool = docs()
-    plan = classify(q, material)
+    plan = classify(q, material or ('附加材料' if files else ''))
     tasks, results = [], {}
     explicit_law = ARTICLE.search(re.sub(r'(?:合同|协议)(?:的)?第'+NUM+r'条', '', q))
     for name in plan:
@@ -147,6 +166,9 @@ def make_run(q, user='演示律师', scope='public', injected_fail=None, materia
             if injected_fail == name:
                 raise RuntimeError('test')
             if name=='contract':
+                if files:
+                    bundle = ([dict(name=label, text=material)] if material.strip() else []) + files
+                    return review_bundle(q, bundle)
                 return review(q,material,label)
             return research(name,q,focus,visible(pool,name,scope,day))
         except TimeoutError:
@@ -154,9 +176,15 @@ def make_run(q, user='演示律师', scope='public', injected_fail=None, materia
         except Exception:
             return result('failed','该领域处理失败，请检查语料或重试。')
 
+    def timed(task):
+        start = perf_counter()
+        output = execute(task)
+        task['elapsed_ms'] = round((perf_counter() - start) * 1000, 2)
+        return output
+
     with ThreadPoolExecutor(max_workers=4) as executor:
         for stage in (1,2):
-            jobs = [(t,executor.submit(execute,t)) for t in tasks if t['stage']==stage]
+            jobs = [(t,executor.submit(timed,t)) for t in tasks if t['stage']==stage]
             for task,job in jobs:
                 name = task['agent']
                 r = job.result()

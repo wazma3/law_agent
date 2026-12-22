@@ -8,7 +8,7 @@ from urllib.parse import quote
 from agents import make_run
 from retrieval import DATA, document_frequencies, docs, rrf, search, visible
 from evaluate_retrieval import evaluate
-from server import Handler, ThreadingHTTPServer
+from server import Application, Settings, create_server
 
 SAMPLE = (DATA/'采购合同示例.txt').read_text(encoding='utf-8')
 MIXED = '审阅采购合同延期交付责任，并查找民法典条文和类案。'
@@ -124,7 +124,9 @@ class Workflow(unittest.TestCase):
 class API(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.server = ThreadingHTTPServer(('127.0.0.1',0),Handler)
+        cls.app = Application(Settings(database_path=':memory:'))
+        cls.server = create_server(cls.app, port=0)
+        cls.auth = 'Bearer ' + cls.app.tokens['lawyer']
         cls.worker = threading.Thread(target=cls.server.serve_forever,daemon=True)
         cls.worker.start()
 
@@ -133,6 +135,7 @@ class API(unittest.TestCase):
         cls.server.shutdown()
         cls.server.server_close()
         cls.worker.join()
+        cls.app.store.close()
 
     def call(self, path, data=None):
         conn = http.client.HTTPConnection(*self.server.server_address,timeout=5)
@@ -140,7 +143,7 @@ class API(unittest.TestCase):
             if data is None:
                 conn.request('GET',path)
             else:
-                conn.request('POST',path,json.dumps(data),{'Content-Type':'application/json'})
+                conn.request('POST',path,json.dumps(data),{'Content-Type':'application/json','Authorization':self.auth})
             res = conn.getresponse()
             return res.status,res.read().decode('utf-8')
         finally:
@@ -165,7 +168,7 @@ class API(unittest.TestCase):
         host,port=self.server.server_address
         conn=socket.create_connection((host,port),timeout=3)
         try:
-            conn.sendall(b'POST /api/analyze HTTP/1.1\r\nHost: localhost\r\nContent-Type: application/json\r\nContent-Length: 20\r\nConnection: close\r\n\r\n{"question":"x"}')
+            conn.sendall(b'POST /api/analyze HTTP/1.1\r\nHost: localhost\r\nAuthorization: '+self.auth.encode()+b'\r\nContent-Type: application/json\r\nContent-Length: 20\r\nConnection: close\r\n\r\n{"question":"x"}')
             conn.shutdown(socket.SHUT_WR)
             response=conn.recv(4096)
             self.assertIn(b'400 Bad Request',response)
@@ -189,7 +192,7 @@ class API(unittest.TestCase):
             self.assertEqual(c.getresponse().status,415)
             c.close()
             c = http.client.HTTPConnection(*self.server.server_address,timeout=5)
-            c.request('POST','/api/analyze',b'{}',{'Content-Type':'application/json','Content-Length':'1200001'})
+            c.request('POST','/api/analyze',b'{}',{'Content-Type':'application/json','Authorization':self.auth,'Content-Length':'1200001'})
             self.assertEqual(c.getresponse().status,413)
         finally:
             c.close()

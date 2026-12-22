@@ -1,0 +1,18 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:${APP_PORT:-8765}:8765"
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      APP_DEMO_TOKENS: ${APP_DEMO_TOKENS:-}
+    volumes:
+      - app-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+volumes:
+  app-data:

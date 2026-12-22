@@ -14,9 +14,9 @@ def docs():
     """Load and validate the demonstration corpus before it enters retrieval."""
     path = DATA / 'corpus.json'
     rows = json.loads(path.read_text('utf-8-sig'))
-    if not isinstance(rows, list):
-        raise ValueError('corpus.json: 顶层必须是列表')
-    required = {'id','domain','title','location','scope','source','text','tags','note'}
+    if not isinstance(rows, list) or not rows:
+        raise ValueError('corpus.json: 顶层必须是非空列表')
+    required = {'id','domain','title','location','scope','source','text','tags','note','version'}
     domains = {'law','case','procedure'}
     scopes = {'public','demo_case_a'}
     ids = set()
@@ -50,9 +50,11 @@ def docs():
         if 'since' in row and 'until' in row and row['since'] >= row['until']:
             raise ValueError(f'{where}: since 必须早于 until')
         if row['domain'] == 'law':
-            if not isinstance(row.get('article'), int) or row['article'] < 1:
+            if not row.get('since'):
+                raise ValueError(f'{where}: 法条缺少生效日期 since')
+            if type(row.get('article')) is not int or row['article'] < 1:
                 raise ValueError(f'{where}: 法条记录需要正整数 article')
-            if not row.get('url','').startswith('https://'):
+            if not isinstance(row.get('url'), str) or not re.fullmatch(r'https://[A-Za-z0-9.-]+/[^\s]*', row['url']):
                 raise ValueError(f'{where}: 法条记录需要 HTTPS 来源 url')
     return rows
 
@@ -153,10 +155,13 @@ def search(query, rows, limit=5):
     # If an explicit article number was supplied, do not pad exact results with adjacent provisions.
     requested_articles = {number(m.group(1)) for m in ARTICLE.finditer(query)}
     explicitly_named = bool(re.search(r'《[^》]*(?:法|典|条例|规定|解释|协议)[^》]*》|(?:中华人民共和国)?民法典|法条',query))
-    if requested_articles and explicitly_named and not re.search(r'相关法|相邻条|类似规定|配套条款',query):
+    if any(d.get('domain') == 'law' for d in rows) and requested_articles and explicitly_named and not re.search(r'相关法|相邻条|类似规定|配套条款',query):
         selected = [i for i in selected if by_id[i].get('article') in requested_articles]
     trace = f'概念余弦 {len(ranks[0])} / BM25 {len(ranks[1])} / RRF {len(fused)} / 精排保留 {len(selected[:limit])}'
-    return [dict(by_id[i], rrf=round(fused[i],6)) for i in selected[:limit]], trace
+    return [dict(by_id[i], rrf=round(fused[i], 6), ranking={
+        'bm25': round(sparse.get(i, 0), 4), 'concept': round(dense.get(i, 0), 4),
+        'tag_chars': boost[i], 'score': round(score(i), 4),
+    }) for i in selected[:limit]], trace
 
 
 def exact(question, laws):

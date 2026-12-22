@@ -1,71 +1,1381 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#172d38">
-<title>据理｜法律研究协作工作台</title>
-<style>
-:root{--navy:#172d38;--navy-2:#223e4a;--paper:#f3f1e9;--white:#fffefa;--ink:#1d2c31;--muted:#687477;--line:#d9ddd7;--teal:#226e69;--teal-light:#e4efea;--red:#a34d3f;--red-light:#f5e9e4;--gold:#806331;--gold-light:#f3eddf;--serif:"Noto Serif SC","Songti SC","SimSun",serif;--sans:"Microsoft YaHei","PingFang SC",system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.55 var(--sans)}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #73aaa1;outline-offset:2px}.app{min-height:100vh;display:grid;grid-template-columns:236px minmax(0,1fr)}.rail{background:var(--navy);color:#e7ece8;padding:27px 18px 20px;display:flex;flex-direction:column;gap:25px}.brand{display:flex;align-items:center;gap:12px;padding:2px 5px 23px;border-bottom:1px solid #3c535c}.seal{width:39px;height:39px;border:1px solid #a9b7ac;color:#e4d8bd;display:grid;place-items:center;font:22px var(--serif);position:relative}.seal:after{content:"";position:absolute;inset:4px;border:1px solid #63756f}.brand-name{font:22px var(--serif);letter-spacing:.12em}.brand-sub{display:block;color:#aebcba;font-size:11px;margin-top:2px}.rail-label{font-size:11px;color:#aab9b7;padding:0 7px}.nav-item{background:#2b4c55;border:1px solid #41606a;color:white;text-align:left;padding:11px 12px;border-radius:2px}.nav-mark{display:inline-block;width:7px;height:7px;margin:0 11px 1px 1px;background:#d6bc87;transform:rotate(45deg)}.rail-note{margin-top:auto;border-top:1px solid #3c535c;padding:14px 7px 2px;color:#aebcba;font-size:11px;line-height:1.8}.local-dot{display:inline-block;width:7px;height:7px;background:#83b49f;border-radius:50%;margin-right:7px}.main{min-width:0}.topbar{height:58px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;background:rgba(255,254,250,.66)}.crumb{font-size:12px;color:var(--muted)}.identity{font-size:11px;border:1px solid var(--line);background:var(--white);padding:5px 10px;color:#48565a}.content{max-width:1340px;margin:0 auto;padding:30px 34px 46px}.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:0 0 22px;border-bottom:1px solid #cbd2cc;margin-bottom:19px}.hero h1{font:32px/1.25 var(--serif);letter-spacing:.015em;margin:0 0 7px}.hero p{color:#5e6b6e;margin:0;font-size:13px}.hero-side{max-width:235px;text-align:right;color:var(--muted);font-size:11px;line-height:1.65}.local-tag{display:inline-flex;align-items:center;gap:7px;color:var(--teal);margin-bottom:3px}.local-tag i{width:7px;height:7px;border:1px solid var(--teal);display:inline-block;transform:rotate(45deg)}.workbench{display:grid;grid-template-columns:minmax(340px,.86fr) minmax(430px,1.14fr);gap:17px;align-items:start}.panel{border:1px solid var(--line);background:var(--white)}.input-panel{padding:18px 19px 17px;border-top:3px solid var(--teal)}.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}.section-head h2{font:19px var(--serif);margin:0}.section-kicker{font-size:10px;color:var(--muted)}.field-label{font-weight:650;font-size:12px;display:block;margin-bottom:7px}.question{width:100%;height:93px;resize:vertical;border:1px solid #cdd5d0;background:#fff;padding:10px 12px;line-height:1.7;color:var(--ink)}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}.select{min-width:160px;flex:1;background:white;border:1px solid var(--line);padding:9px 10px;color:var(--ink)}.date-row{margin-top:7px;color:var(--muted);font-size:10px}.date-row input{border:1px solid var(--line);background:white;padding:5px 7px;color:var(--ink);font-size:11px}.primary{background:var(--teal);border:1px solid var(--teal);color:white;padding:9px 18px;min-width:104px}.primary:hover{background:#185a56}.primary:disabled{opacity:.6;cursor:wait}.rule{height:1px;background:#e4e6df;margin:17px 0 14px}.material-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.material-title{font-size:12px;font-weight:650}.material-tools{display:flex;align-items:center;gap:8px}.subtle-btn{border:0;background:transparent;color:var(--teal);font-size:11px;padding:2px}.subtle-btn:hover{text-decoration:underline}.material{width:100%;height:112px;resize:vertical;margin-top:7px;border:1px solid #cdd5d0;background:#fbfbf7;padding:10px 12px;line-height:1.65;font:12px/1.65 var(--sans);color:var(--ink)}.helper{color:var(--muted);font-size:10px;display:flex;justify-content:space-between;gap:8px;margin-top:5px}.file-row{display:flex;align-items:center;gap:9px;margin-top:9px}.file-label{font-size:11px;color:var(--teal);cursor:pointer;border:1px solid #d5ded8;background:#f8faf6;padding:6px 9px}.file-label:hover{border-color:var(--teal)}.file-label input{position:absolute;width:1px;height:1px;opacity:0}.file-note{font-size:10px;color:var(--muted);min-width:0;overflow-wrap:anywhere}.file-list{display:flex;flex-direction:column;gap:4px;margin-top:6px}.file-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 7px;background:#f8faf6;border:1px solid #e0e5df;font-size:10px;color:#4e5d58}.file-item span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.file-remove{border:0;background:transparent;color:#985348;font-size:10px;padding:2px 4px}.examples{border-top:1px solid #e4e6df;margin-top:14px;padding-top:11px}.examples-title{font-size:10px;color:var(--muted);margin-bottom:7px}.example-list{display:flex;flex-wrap:wrap;gap:6px}.example{background:#fff;border:1px solid #dce1dc;color:#3e5a58;padding:5px 8px;font-size:10px;text-align:left}.example:hover{border-color:var(--teal);color:var(--teal)}.result-panel{min-height:540px;overflow:hidden}.empty{padding:27px 23px}.empty-top{height:178px;background:var(--navy);color:#f2f0e7;display:flex;align-items:flex-end;padding:20px;position:relative;overflow:hidden}.empty-top:before,.empty-top:after{content:"";position:absolute;border:1px solid #47616a;border-radius:50%;width:228px;height:228px;right:27px;top:-110px}.empty-top:after{width:165px;height:165px;right:58px;top:-78px;border-color:#60756f}.empty-mark{position:absolute;right:111px;top:31px;font:52px var(--serif);color:#d6c8a5;z-index:1}.empty-top p{position:relative;z-index:2;margin:0;color:#d7e0dc;font:18px/1.5 var(--serif);max-width:245px}.empty-copy{padding:18px 2px 0;color:var(--muted);font-size:12px;line-height:1.8}.empty-copy strong{color:var(--ink);font-weight:600}.result{display:none}.result.on{display:block}.result-title{padding:16px 18px 13px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.result-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.history{padding:10px 18px;border-bottom:1px solid var(--line);background:#fbfaf5}.history-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.history-head b{font-size:10px;color:var(--muted)}.history-list{display:flex;gap:6px;overflow-x:auto}.history-item{flex:none;max-width:190px;text-align:left;border:1px solid var(--line);background:white;color:#43595a;padding:5px 7px;font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.history-item:hover,.history-item[aria-current="true"]{border-color:var(--teal);color:var(--teal)}.toolbar{padding:9px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;flex-wrap:wrap}.toolbar label{font-size:10px;color:var(--muted)}.toolbar select{border:1px solid var(--line);background:white;color:var(--ink);padding:5px 7px;font-size:10px}.result-title h2{font:20px var(--serif);margin:0 0 3px}.result-meta{font-size:10px;color:var(--muted);overflow-wrap:anywhere}.copy-btn{border:1px solid var(--line);background:white;padding:6px 9px;color:#43595a;font-size:10px;white-space:nowrap}.copy-btn:hover{border-color:var(--teal)}.route{padding:11px 18px;border-bottom:1px solid var(--line);background:#f8f8f2}.route-label{font-size:10px;color:var(--muted);margin-bottom:7px}.steps{display:flex;flex-wrap:wrap;align-items:center;gap:5px}.step{font-size:10px;color:#315d58;border:1px solid #d8e5dc;background:#edf4ef;padding:4px 7px}.step.failed{color:#963f38;background:var(--red-light);border-color:#ead3cd}.step.blocked{color:#755b29;background:var(--gold-light);border-color:#e7dcc3}.step-arrow{color:#a0aaa5;font-size:10px}.summary{margin:13px 18px 14px;padding:10px 12px;border-left:2px solid var(--red);background:#f6f1e9;font-size:11px;line-height:1.7}.evidence-head{padding:0 18px 8px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}.evidence-head h3{font:15px var(--serif);margin:0}.evidence-count{color:var(--muted);font-size:10px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 18px}.card{border:1px solid var(--line);background:white;padding:11px 11px 10px;min-width:0}.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:7px;margin-bottom:7px}.card h4{font-size:11px;line-height:1.5;margin:0;font-weight:650}.state{flex:none;font-size:9px;padding:2px 5px;color:#2f6a60;background:#e5f1e9}.state.failed{color:#983e38;background:var(--red-light)}.state.blocked{color:#765d2d;background:var(--gold-light)}.state.no_evidence{color:#657174;background:#eef0ee}.card-summary{font-size:10px;color:#5a6768;line-height:1.6;margin:0 0 8px}.cite{border-top:1px solid #e5e7e2;padding-top:7px;font-size:10px;line-height:1.6;overflow-wrap:anywhere}.cite-title{font-weight:650;color:#304346}.cite-meta{display:block;color:var(--muted);font-size:9px;margin:1px 0 4px}.cite a{color:var(--teal)}.cite-text{white-space:pre-wrap;color:#344346}.tool-note{font-size:9px;color:#748080;margin-top:6px;padding-top:6px;border-top:1px dotted #d9ded9}.warn{margin:12px 18px 16px;padding:9px 10px;background:#f5f1e6;color:#655b40;font-size:10px;line-height:1.65}.lower{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(240px,.75fr);gap:17px;margin-top:18px}.lower-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:9px}.lower-title h2{font:17px var(--serif);margin:0}.lower-title span{font-size:10px;color:var(--muted)}.agents{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.agent{border:1px solid var(--line);background:var(--white);padding:10px 9px;min-width:0}.agent-top{display:flex;justify-content:space-between;gap:6px;align-items:center}.agent-symbol{font:15px var(--serif);color:var(--teal);width:23px;height:23px;border:1px solid #d4e2da;display:grid;place-items:center}.agent-state{font-size:9px;color:var(--muted);text-align:right}.agent b{font-size:10px;display:block;margin-top:8px}.agent small{display:block;color:var(--muted);font-size:9px;line-height:1.5;margin-top:3px}.boundary{border:1px solid var(--line);background:#eaece5;padding:13px 14px;color:#596568;font-size:10px;line-height:1.7}.boundary h3{font:15px var(--serif);color:var(--ink);margin:0 0 6px}.boundary strong{color:var(--teal);font-weight:650}.chips{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px}.chip{padding:3px 5px;background:#f7f7f1;color:#53615d;font-size:9px}.footer{border-top:1px solid #cbd2cc;margin-top:19px;padding-top:9px;color:var(--muted);font-size:10px;line-height:1.6}@media(max-width:1050px){.app{grid-template-columns:190px minmax(0,1fr)}.content{padding-left:22px;padding-right:22px}.workbench{grid-template-columns:minmax(300px,.9fr) minmax(360px,1.1fr)}.agents{grid-template-columns:repeat(2,1fr)}}@media(max-width:790px){.app{grid-template-columns:1fr}.rail{padding:10px 15px;gap:0}.brand{padding:0;border:0}.brand-sub,.rail-label,.rail-note{display:none}.seal{width:32px;height:32px}.brand-name{font-size:19px}.nav-item{position:absolute;right:14px;top:12px;padding:6px 9px;font-size:10px}.topbar{height:40px;padding:0 15px}.content{padding:21px 15px 35px}.hero{align-items:flex-start;flex-direction:column;gap:8px;padding-bottom:15px}.hero h1{font-size:28px}.hero-side{text-align:left;max-width:none}.workbench{grid-template-columns:1fr}.result-panel{min-height:0}.lower{grid-template-columns:1fr}}@media(max-width:520px){.input-panel{padding:15px 13px}.result-title{padding-left:13px;padding-right:13px}.route{padding-left:13px;padding-right:13px}.summary{margin-left:13px;margin-right:13px}.cards{grid-template-columns:1fr;padding:0 13px}.evidence-head{padding-left:13px;padding-right:13px}.warn{margin-left:13px;margin-right:13px}.agents{grid-template-columns:1fr 1fr}.helper{align-items:flex-start;flex-direction:column;gap:1px}.hero h1{font-size:26px}}
-</style>
-</head>
-<body>
-<div class="app">
-<aside class="rail">
-  <div class="brand"><span class="seal">法</span><div><span class="brand-name">据理</span><span class="brand-sub">法律研究协作工作台</span></div></div>
-  <span class="rail-label">工作空间</span>
-  <button class="nav-item"><i class="nav-mark"></i>研究任务</button>
-  <div class="rail-note"><span class="local-dot"></span>本地服务已就绪<br>资料只在本机处理</div>
-</aside>
-<main class="main">
-  <header class="topbar"><span class="crumb">工作台　/　研究任务</span><span class="identity">本机演示环境</span></header>
-  <div class="content">
-    <section class="hero"><div><h1>让证据带着任务往下走</h1><p>拆分法律研究问题，按依赖关系执行，并沿结果回到原文。</p></div><div class="hero-side"><span class="local-tag"><i></i>离线演示</span><br>规则代理 · 17 条示例语料 · 不连接外部模型</div></section>
-    <div class="workbench">
-      <section class="panel input-panel" aria-label="研究任务输入">
-        <div class="section-head"><h2>新建研究任务</h2><span class="section-kicker">输入问题，选择资料范围</span></div>
-        <label class="field-label" for="question">研究问题</label>
-        <textarea id="question" class="question" placeholder="例如：审阅采购合同延期交付责任，并查找民法典条文和类案。"></textarea>
-        <div class="row"><select id="scope" class="select" aria-label="资料范围"><option value="public">公开法律资料</option><option value="demo_case_a">案件 A · 授权演示范围</option></select><button id="run" class="primary">开始分析</button></div>
-        <div class="row date-row"><label for="as-of">按资料日期检索</label><input id="as-of" type="date"><span>留空使用今天</span></div>
-        <div class="rule"></div>
-        <div class="material-head"><label class="material-title" for="material">案件材料</label><div class="material-tools"><button id="clear-material" class="subtle-btn" type="button">清空</button></div></div>
-        <textarea id="material" class="material" placeholder="可在此粘贴合同或案件文本。也可以载入下方虚构合同，或选择 .txt / .md 文件。"></textarea>
-        <div class="helper"><span>材料仅随本次请求发送，不写入语料</span><span id="char-count">0 / 50,000 字</span></div>
-        <div class="file-row"><label class="file-label" for="file">添加文本文件<input id="file" type="file" accept=".txt,.md,text/plain,text/markdown" multiple></label><span class="file-note" id="file-note">可添加多个 .txt / .md，每个最大 1 MB</span></div><div id="file-list" class="file-list" aria-live="polite"></div>
-        <div class="examples"><div class="examples-title">试试这些问题</div><div class="example-list"><button class="example">审阅采购合同延期交付责任，并查找民法典条文和类案</button><button class="example">检索《民法典》第五百七十七条</button><button class="example">延期交货，找相似案例</button><button class="example">起诉前需要准备哪些材料？</button><button class="example">劳动合同法第 577 条</button></div><div class="row"><button id="load-sample" class="subtle-btn" type="button">载入虚构采购合同</button><span class="file-note">可用于演示材料依赖与原文定位</span></div></div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>据理｜法律研究工作台</title>
+    <style>
+      :root {
+        --ink: #172e42;
+        --nav: #163449;
+        --jade: #00685e;
+        --pale: #e5f4ee;
+        --bg: #eff3f6;
+        --line: #d5dfe6;
+        --dim: #516779;
+        --gold: #805318;
+        --serif: 'Noto Serif CJK SC', 'Songti SC', SimSun, serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--bg);
+        font:
+          14px/1.65 'Microsoft YaHei',
+          'PingFang SC',
+          'Noto Sans CJK SC',
+          sans-serif;
+        overflow-wrap: anywhere;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      input,
+      button,
+      select,
+      textarea {
+        font: inherit;
+        color: inherit;
+        min-width: 0;
+      }
+      button,
+      select,
+      summary {
+        cursor: pointer;
+      }
+      button,
+      select,
+      input,
+      textarea {
+        border: 1px solid #becdd6;
+        border-radius: 5px;
+        background: white;
+        padding: 8px 11px;
+      }
+      button:hover:not(:disabled),
+      select:hover {
+        border-color: var(--jade);
+        color: var(--jade);
+      }
+      button:disabled,
+      fieldset:disabled {
+        opacity: 0.62;
+        cursor: not-allowed;
+      }
+      :focus-visible {
+        outline: 3px solid #d99035;
+        outline-offset: 2px;
+      }
+      .primary,
+      .primary:hover:not(:disabled) {
+        background: var(--jade);
+        color: white;
+        border-color: var(--jade);
+        font-weight: bold;
+      }
+      .primary:hover:not(:disabled) {
+        background: #004e49;
+      }
+      .link,
+      .link:hover {
+        border: 0;
+        background: none;
+        color: var(--jade);
+        padding: 4px 0;
+      }
+      .link:hover {
+        text-decoration: underline;
+      }
+      a {
+        color: var(--jade);
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1,
+      h2 {
+        font-family: var(--serif);
+      }
+      h1 {
+        font-size: 26px;
+      }
+      h2 {
+        font-size: 21px;
+      }
+      h3 {
+        font-size: 15px;
+      }
+      small,
+      .muted,
+      footer {
+        font-size: 13px;
+        color: var(--dim);
+      }
+      header {
+        background: var(--nav);
+        color: white;
+      }
+      header > div,
+      main,
+      footer,
+      #error {
+        max-width: 1450px;
+        margin: auto;
+        padding: 0 4vw;
+      }
+      header > div,
+      .row,
+      .actions,
+      .bar,
+      nav,
+      .chips {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .bar {
+        justify-content: space-between;
+      }
+      header > div {
+        min-height: 70px;
+        gap: 34px;
+      }
+      .brand {
+        font: bold 23px var(--serif);
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        letter-spacing: 3px;
+      }
+      .brand svg {
+        width: 34px;
+        height: 36px;
+        color: #a6e6d3;
+      }
+      .brand small {
+        font: 14px sans-serif;
+        letter-spacing: 0;
+        color: #d3e2e8;
+        border-left: 1px solid #69808e;
+        padding-left: 13px;
+      }
+      nav {
+        gap: 20px;
+      }
+      nav button,
+      header button {
+        border: none;
+        background: none;
+        color: #ccdbe6;
+        padding: 20px 2px;
+        border-radius: 0;
+        border-bottom: 3px solid transparent;
+      }
+      nav button[aria-current='true'],
+      header button:hover:not(:disabled) {
+        color: white;
+        border-bottom-color: #94e4cd;
+      }
+      #account {
+        margin-left: auto;
+        color: #ddf0eb;
+      }
+      #logout {
+        padding: 4px;
+        color: #b9e8d9;
+      }
+      main {
+        padding-top: 27px;
+      }
+      footer {
+        margin: 24px auto 28px;
+      }
+      .sheet {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        min-width: 0;
+      }
+      .pad {
+        padding: 22px 24px;
+      }
+      .title {
+        margin-bottom: 18px;
+      }
+      .title p {
+        margin-top: 4px;
+      }
+      .badge,
+      .state,
+      .ref {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 600;
+        background: var(--pale);
+        color: var(--jade);
+        padding: 3px 8px;
+        border-radius: 4px;
+      }
+      .warn,
+      .blocked,
+      .partial,
+      .no_evidence {
+        background: #fcf1d9;
+        color: var(--gold);
+      }
+      .failed,
+      .denied,
+      #error {
+        color: #953d34;
+        background: #ffede9;
+      }
+      #error {
+        padding-top: 10px;
+        padding-bottom: 10px;
+        position: sticky;
+        top: 0;
+        z-index: 3;
+      }
+      #login {
+        margin: 7vh auto 0;
+        max-width: 925px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        overflow: hidden;
+      }
+      #login > section {
+        padding: 44px 38px;
+      }
+      #login > section:first-child {
+        background: var(--nav);
+        color: white;
+      }
+      #login h1 {
+        margin: 18px 0;
+      }
+      #login p {
+        margin: 12px 0;
+        line-height: 1.9;
+      }
+      #login .quote {
+        color: #c4e8e4;
+        border-left: 2px solid #71cbb8;
+        padding-left: 14px;
+      }
+      #login input,
+      #login button {
+        width: 100%;
+        margin-top: 12px;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(355px, 36%) minmax(0, 1fr);
+        gap: 20px;
+        align-items: start;
+      }
+      fieldset {
+        margin: 0;
+        min-width: 0;
+        border: 0;
+        padding: 0;
+      }
+      .field {
+        display: block;
+        font-weight: 600;
+        margin: 15px 0 6px;
+      }
+      textarea,
+      select,
+      input[type='date'] {
+        width: 100%;
+      }
+      textarea {
+        resize: vertical;
+        display: block;
+        line-height: 1.75;
+      }
+      #material {
+        background: #f8fafc;
+        font-size: 13px;
+      }
+      .two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .two > * {
+        min-width: 0;
+      }
+      input[type='checkbox'] {
+        accent-color: var(--jade);
+        height: 16px;
+        width: 16px;
+        vertical-align: -3px;
+        margin: 0 7px 0 0;
+      }
+      .check {
+        display: block;
+        margin: 14px 0 3px;
+      }
+      .submit {
+        width: 100%;
+        margin-top: 15px;
+        padding: 11px;
+      }
+      .actions {
+        gap: 8px;
+      }
+      .actions button,
+      .actions select,
+      .chips button {
+        font-size: 13px;
+        padding: 6px 10px;
+      }
+      .chips {
+        gap: 6px;
+        margin-top: 8px;
+      }
+      .chips button {
+        background: #f7fafb;
+      }
+      .line {
+        border-top: 1px solid var(--line);
+        margin-top: 17px;
+        padding-top: 14px;
+      }
+      .files .bar {
+        background: #f2f6f7;
+        padding: 5px 9px;
+        margin-top: 5px;
+      }
+      .file {
+        cursor: pointer;
+        position: relative;
+        color: var(--jade);
+      }
+      .file input {
+        opacity: 0;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        cursor: pointer;
+      }
+      .file:focus-within {
+        outline: 2px solid #c57d48;
+      }
+      #empty {
+        padding: 32px;
+      }
+      .sample {
+        margin: 22px 0 15px;
+        border: 1px solid #ccd7df;
+        padding: 20px 24px;
+        background: repeating-linear-gradient(white 0 33px, #eef3f6 33px 34px);
+        line-height: 34px;
+        font: 16px/34px var(--serif);
+      }
+      mark {
+        color: inherit;
+        background: #f9e5ac;
+      }
+      .sample cite {
+        display: block;
+        color: var(--dim);
+        font: 13px/34px sans-serif;
+      }
+      .sample b {
+        color: var(--jade);
+      }
+      .flow {
+        margin: 17px 0;
+        background: #f4f7fa;
+        padding: 12px 15px;
+      }
+      .stage {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .stage + .stage {
+        border-top: 1px solid #dde5e9;
+        margin-top: 9px;
+        padding-top: 9px;
+      }
+      .stage strong {
+        font-size: 13px;
+        color: var(--dim);
+      }
+      .stage span {
+        font-size: 13px;
+      }
+      .summary {
+        padding: 13px 15px;
+        border-left: 3px solid var(--jade);
+        background: #f0f8f6;
+        line-height: 1.9;
+        margin: 14px 0;
+      }
+      .toolbar {
+        margin: 18px 0 0;
+        display: grid;
+        grid-template-columns: auto minmax(100px, 1fr) auto;
+        gap: 10px;
+        align-items: center;
+      }
+      .toolbar > * {
+        font-size: 13px;
+      }
+      .domain {
+        margin-top: 20px;
+      }
+      .domain h3 {
+        margin-bottom: 6px;
+        font-size: 16px;
+      }
+      .cite {
+        border-top: 1px solid var(--line);
+        padding: 10px 0;
+      }
+      .cite summary {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        list-style: none;
+        font-weight: 600;
+      }
+      .cite summary:after {
+        content: '＋';
+        color: var(--dim);
+        margin-left: auto;
+      }
+      .cite[open] summary:after {
+        content: '−';
+      }
+      .cite summary::-webkit-details-marker {
+        display: none;
+      }
+      .ref {
+        background: #edf1f8;
+        color: #315378;
+        min-width: 48px;
+        text-align: center;
+      }
+      .cite blockquote {
+        margin: 10px 0;
+        padding: 4px 0 4px 15px;
+        white-space: pre-wrap;
+        border-left: 2px solid #adc1d1;
+        font: 16px/1.9 var(--serif);
+      }
+      .note {
+        color: var(--jade);
+        font-size: 13px;
+        margin: 7px 0;
+      }
+      .trace {
+        margin-top: 7px;
+        color: var(--dim);
+        font-size: 12px;
+      }
+      .listrow {
+        border: 0;
+        border-top: 1px solid var(--line);
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        padding: 14px 0;
+        border-radius: 0;
+        text-align: left;
+      }
+      .listrow small {
+        display: block;
+        margin-top: 4px;
+      }
+      .listrow > .state {
+        flex: none;
+      }
+      .notice {
+        padding: 15px 0;
+        color: var(--dim);
+      }
+      .wide {
+        flex: 1;
+        min-width: 150px;
+      }
+      .stack {
+        display: grid;
+        gap: 15px;
+      }
+      #members select,
+      #archive-case {
+        width: auto;
+        max-width: 100%;
+      }
+      #audit details {
+        padding: 10px 0;
+        border-top: 1px solid var(--line);
+      }
+      #audit summary {
+        cursor: pointer;
+      }
+      .history {
+        margin-top: 15px;
+      }
+      .history button {
+        font-size: 13px;
+      }
+      #result-head {
+        align-items: flex-start;
+      }
+      #run-q {
+        margin-top: 14px;
+        font-weight: 600;
+      }
+      #model-note {
+        margin-top: 10px;
+      }
+      @media (max-width: 1100px) {
+        header > div {
+          gap: 16px;
+        }
+        nav {
+          gap: 11px;
+        }
+        .brand small {
+          display: none;
+        }
+        .pad {
+          padding: 18px;
+        }
+        .layout {
+          grid-template-columns: minmax(310px, 38%) minmax(0, 1fr);
+        }
+      }
+      @media (max-width: 820px) {
+        #login,
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        #login {
+          margin: 0;
+        }
+        #login > section {
+          padding: 22px;
+        }
+        header > div {
+          padding-top: 12px;
+          padding-bottom: 10px;
+          gap: 7px;
+        }
+        nav {
+          order: 3;
+          width: 100%;
+          justify-content: space-between;
+          gap: 4px;
+        }
+        nav button {
+          padding: 7px 0;
+          font-size: 13px;
+        }
+        .brand {
+          font-size: 19px;
+        }
+        #account {
+          font-size: 12px;
+        }
+        .title h1 {
+          font-size: 23px;
+        }
+        .toolbar {
+          grid-template-columns: 1fr 1fr;
+        }
+        .toolbar small {
+          grid-column: span 2;
+        }
+        .pad,
+        #empty {
+          padding: 16px;
+        }
+        .sample {
+          padding: 12px;
+        }
+        #workspace {
+          scroll-margin: 10px;
+        }
+        .two {
+          gap: 8px;
+        }
+        main {
+          padding-top: 18px;
+        }
+        .row {
+          gap: 8px;
+        }
+        .actions {
+          gap: 6px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <div class="brand">
+          <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path
+              d="M4 5h10l4 3 4-3h10v25H22l-4 3-4-3H4ZM18 8v24M8 12h6m-6 5h6m-6 5h6M22 12h6m-6 5h6m-6 5h4"
+            /></svg
+          >据理<small>法律研究工作台</small>
+        </div>
+        <nav hidden>
+          <button data-view="work">研究任务</button><button data-view="archive">任务档案</button
+          ><button data-view="cases">案件与成员</button><button data-view="audit">审计日志</button>
+        </nav>
+        <div id="account" class="row" hidden>
+          <span id="identity"></span><button id="logout">退出</button>
+        </div>
+      </div>
+    </header>
+    <div id="error" role="alert" hidden></div>
+    <main>
+      <div id="login" class="sheet">
+        <section>
+          <span class="badge">本地演示</span>
+          <h1>合同、法条与类案，<br />在同一处核对。</h1>
+          <p class="quote">设备交付延期，合同约定的违约金怎么计算？还需要补充哪些材料？</p>
+          <p>从虚构采购合同开始，查看引用条款、并行检索结果和缺少材料时的处理方式。</p>
+        </section>
+        <section>
+          <h2>登录工作台</h2>
+          <p class="muted">
+            复制启动服务的终端中 <b>lawyer</b> 后面的口令开始研究。管理员用 admin，只读成员用 viewer。
+          </p>
+          <form id="sign-in" autocomplete="off">
+            <label for="token">身份口令</label
+            ><input
+              id="token"
+              type="password"
+              autocomplete="off"
+              required
+              placeholder="粘贴本次启动的口令"
+            /><button class="primary">进入工作台</button>
+          </form>
+          <p id="status" class="muted" role="status">正在检查服务…</p>
+        </section>
+      </div>
+      <section id="work" hidden>
+        <div class="title bar">
+          <div>
+            <h1>研究任务</h1>
+            <p class="muted">从材料定位争点，再按需检索法规、类案或办案清单。</p>
+          </div>
+          <div class="actions">
+            <span class="badge" id="mode"></span><button id="reset">清空本页</button>
+          </div>
+        </div>
+        <div class="layout">
+          <div>
+            <form class="sheet pad" id="research">
+              <fieldset id="inputs">
+                <div class="bar">
+                  <h2>问题与材料</h2>
+                  <button class="link" type="button" id="load-sample">载入虚构采购合同</button>
+                </div>
+                <label class="field" for="question">研究问题</label
+                ><textarea
+                  rows="3"
+                  required
+                  id="question"
+                  placeholder="例如：查找关于违约金过高的法律规定"
+                ></textarea>
+                <div class="two">
+                  <label
+                    ><span class="field">归属与资料范围</span
+                    ><select id="scope"></select></label
+                  ><label><span class="field">检索日期</span><input id="as-of" type="date" /></label>
+                </div>
+                <div class="bar" style="margin: 12px 0 5px">
+                  <label for="material"><b>案件材料</b> <small>选填</small></label
+                  ><button class="link" id="clear-material" type="button">清空材料</button>
+                </div>
+                <textarea
+                  id="material"
+                  rows="5"
+                  placeholder="粘贴脱敏文本，或添加 TXT / Markdown 文件。"
+                ></textarea>
+                <div class="bar">
+                  <label class="file"
+                    >＋ 添加文件<input
+                      id="file"
+                      type="file"
+                      multiple
+                      accept=".txt,.md"
+                      aria-label="添加文本附件" /></label
+                  ><small id="char-count"></small>
+                </div>
+                <div id="file-list" class="files"></div>
+                <small id="file-note">最多 8 份，每份不超过 1 MiB。日期留空按今天检索。</small>
+                <label class="check" id="model-option" hidden
+                  ><input type="checkbox" id="use-model" />发送问题及证据摘录给本机模型挑选复核项</label
+                >
+                <label class="check"><input type="checkbox" id="save" />归档本次报告</label
+                ><small id="privacy"></small>
+                <button class="primary submit" id="run">开始分析</button>
+                <div class="line">
+                  <b>快捷问题</b> <small>仅替换问题</small>
+                  <div class="chips" id="examples"></div>
+                </div>
+              </fieldset>
+            </form>
+            <div class="sheet pad history" hidden id="history">
+              <div class="bar">
+                <b>本页最近 8 次</b><button id="clear-history" class="link">清空记录</button>
+              </div>
+              <div id="history-list"></div>
+            </div>
+          </div>
+          <section class="sheet" id="workspace" tabindex="-1">
+            <div id="empty">
+              <h2>采购合同中的延期交付</h2>
+              <p class="muted">虚构合同示例，尚未运行</p>
+              <div class="sample">
+                <cite>设备采购合同　/　第四条</cite>乙方违反第二条，每逾期一日按<mark
+                  >未交付部分价款的 0.05%</mark
+                >
+                支付违约金，累计不超过<b>未交付部分价款的 5%</b>。
+              </div>
+              <p>
+                先核对第二条约定的交付期限，再查找违约金相关法条和对照案例。没有签收记录时，不推定已发生违约。
+              </p>
+              <button id="quick" class="primary" style="margin-top: 18px">运行虚构合同示例</button>
+              <p class="notice">示例使用公开资料，不归档、不调用模型。</p>
+            </div>
+            <div class="pad" id="result" hidden>
+              <div class="bar" id="result-head">
+                <h2>研究报告</h2>
+                <div class="actions">
+                  <button id="export-md">下载 Markdown</button><button id="export-json">下载 JSON</button>
+                </div>
+              </div>
+              <p id="run-q"></p>
+              <small id="meta"></small>
+              <div id="flow" class="flow"></div>
+              <div id="summary" class="summary"></div>
+              <div id="model-note" class="note"></div>
+              <div class="toolbar">
+                <select id="result-filter" aria-label="筛选领域"></select
+                ><input id="find" type="search" placeholder="搜原文或编号" aria-label="查找证据" /><small
+                  id="count"
+                ></small>
+              </div>
+              <div id="evidence"></div>
+              <div class="line"><small>筛选不影响下载。完整报告可能含原文，下载后请妥善保管。</small></div>
+            </div>
+          </section>
+        </div>
       </section>
-      <section id="workspace" class="panel result-panel" aria-live="polite">
-        <div id="empty"><div class="empty-top"><span class="empty-mark">据</span><p>从问题开始，<br>让每个结果回到它的出处。</p></div><div class="empty-copy"><strong>任务执行后，结果会出现在这里。</strong><br>你可以查看参与领域、执行状态和引用的原文。缺少必要材料时，依赖任务会明确显示阻断。</div></div>
-        <div id="result" class="result"></div>
+      <section id="archive" hidden>
+        <div class="title bar">
+          <h1>任务档案</h1>
+          <div class="actions">
+            <select id="archive-case" aria-label="筛选案件"></select
+            ><button id="refresh">刷新</button>
+          </div>
+        </div>
+        <div class="sheet pad">
+          <p class="notice">最近 100 份可访问报告。个人报告仅本人可见，案件报告由当前成员共享。</p>
+          <div id="runs"></div>
+        </div>
+        <div id="replay"></div>
       </section>
-    </div>
-    <section class="lower">
-      <div><div class="lower-title"><h2>协作领域</h2><span>主控根据问题选择参与范围</span></div><div class="agents"><article class="agent"><div class="agent-top"><span class="agent-symbol">约</span><span class="agent-state">待命</span></div><b>合同与材料审阅</b><small>定位原文、事实线索和待核主题</small></article><article class="agent"><div class="agent-top"><span class="agent-symbol">律</span><span class="agent-state">待命</span></div><b>法律法规</b><small>精确条号与相关条文候选</small></article><article class="agent"><div class="agent-top"><span class="agent-symbol">案</span><span class="agent-state">待命</span></div><b>案例分析</b><small>虚构对照材料，不预测结果</small></article><article class="agent"><div class="agent-top"><span class="agent-symbol">程</span><span class="agent-state">待命</span></div><b>诉讼流程</b><small>模拟清单，按实际通知核对</small></article></div></div>
-      <aside class="boundary"><h3>范围与边界</h3><strong>先过滤，再检索</strong><br>资料按范围和记录日期过滤。当前语料与规则只用于展示任务流，不代表法律结论。<div class="chips"><span class="chip">本地运行</span><span class="chip">来源可回溯</span><span class="chip">依赖可见</span><span class="chip">虚构类案</span></div></aside>
-    </section>
-    <footer class="footer">工作辅助原型，不构成法律意见。请核对现行官方文本、案件权限与原始证据；不要输入真实客户资料、案件卷宗、个人信息或凭证。</footer>
-  </div>
-</main>
-</div>
-<script>
-const $=s=>document.querySelector(s);
-const names={contract:'合同与材料审阅',law:'法律法规',case:'案例分析',procedure:'诉讼流程'};
-const states={success:'完成',failed:'失败',blocked:'已阻断',partial:'部分命中',no_evidence:'无证据'};
-const history=[];
-const inputFiles=[];
-let activeRun=null;
-let activeFilter='all';
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function stateLabel(s){return states[s]||'未执行'}
-function updateCount(){const n=combinedMaterial().length;$('#char-count').textContent=`${n.toLocaleString('zh-CN')} / 50,000 字`}
-function renderFiles(){$('#file-list').innerHTML=inputFiles.map((f,i)=>`<div class="file-item"><span title="${esc(f.name)}">${esc(f.name)} · ${f.text.length.toLocaleString('zh-CN')} 字</span><button type="button" class="file-remove" data-file-index="${i}" aria-label="移除 ${esc(f.name)}">移除</button></div>`).join('');updateCount()}
-function combinedMaterial(){const manual=$('#material').value.trim();const attached=inputFiles.map(f=>`【文件：${f.name}】\\n${f.text}`).join('\\n\\n');return [manual,attached].filter(Boolean).join('\\n\\n')}
-function download(name,type,text){const url=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-function markdownReport(d){const out=[`# 据理研究结果`,``,`- 编号：${d.id}`,`- 日期：${d.as_of}`,`- 资料范围：${d.scope}`,`- 执行时间：${d.elapsed_ms} ms`,``,`## 摘要`,``,d.summary||'无摘要',``,`## 任务状态`,``,...(d.tasks||[]).map(t=>`- ${names[t.agent]||t.agent}：${stateLabel(t.state)}${t.dependency?`（依赖${names[t.dependency]||t.dependency}）`:''}`),``,`## 领域结果与证据`];for(const x of Object.values(d.results||{})){out.push('',`### ${x.name} · ${stateLabel(x.state)}`,'',x.summary||'');for(const c of x.evidence||[])out.push('',`**${c.location||c.title||c.id}**`,`${c.source||'本次请求'} ${c.version||''}`,`> ${(c.text||'').replaceAll('\n','\n> ')}`,c.note?`核对提示：${c.note}`:'')}out.push('','> 本报告仅为离线演示结果，不构成法律意见；请核对原文与现行官方资料。');return out.join('\n')}
-function renderHistory(){const box=$('#history-list');if(!box)return;box.innerHTML=history.map((item,i)=>`<button class="history-item" type="button" data-index="${i}" aria-current="${item.id===activeRun?.id?'true':'false'}" title="${esc(item.summary||item.id)}">${esc(item.question||'研究任务')} · ${esc(item.as_of)}</button>`).join('')||'<span class="file-note">本次打开页面后还没有运行记录</span>'}
-function render(d){activeRun=d;activeFilter='all';const root=$('#result');$('#empty').hidden=true;document.querySelectorAll('.agent-state').forEach(x=>x.textContent='待命');d.tasks.forEach(t=>{const card=[...document.querySelectorAll('.agent')].find(a=>a.querySelector('b').textContent===names[t.agent]);if(card)card.querySelector('.agent-state').textContent=stateLabel(t.state)});const steps=d.tasks.map(t=>`<span class="step ${t.state==='failed'?'failed':t.state==='blocked'?'blocked':''}">${esc(names[t.agent]||t.agent)} · ${esc(stateLabel(t.state))}</span>`).join('<span class="step-arrow">›</span>');const entries=Object.values(d.results||{});const evidenceCount=entries.reduce((n,x)=>n+(x.evidence||[]).length,0);const cards=entries.map(x=>`<article class="card" data-domain="${esc(x.agent)}"><div class="card-head"><h4>${esc(x.name)}</h4><span class="state ${esc(x.state)}">${esc(stateLabel(x.state))}</span></div><p class="card-summary">${esc(x.summary)}</p>${(x.evidence||[]).map(c=>`<div class="cite"><span class="cite-title">${esc(c.location||c.title||c.id)}</span><small class="cite-meta">${c.url?`<a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">${esc(c.source||'来源')}</a>`:esc(c.source||'本次请求')}　${esc(c.version||'')}</small><span class="cite-text">${esc(c.text||'')}</span>${c.note?`<div class="tool-note">核对提示：${esc(c.note)}</div>`:''}</div>`).join('')}${x.tool?`<div class="tool-note">执行路径：${esc(x.tool)}</div>`:''}</article>`).join('');const router=(d.router||[]).map(x=>names[x]||x).join('、')||'未识别';root.innerHTML=`<div class="result-title"><div><h2>任务结果</h2><div class="result-meta">编号 ${esc(d.id)}　·　${esc(d.as_of)}　·　${esc(d.scope)}　·　${esc(d.elapsed_ms)} ms</div></div><div class="result-actions"><button id="export-md" class="copy-btn" type="button">下载 Markdown</button><button id="export-json" class="copy-btn" type="button">下载 JSON</button></div></div><div class="history"><div class="history-head"><b>本次页面的运行记录（最多 8 条）</b><button id="clear-history" class="subtle-btn" type="button">清空记录</button></div><div id="history-list" class="history-list"></div></div><div class="route"><div class="route-label">主控识别：${esc(router)}</div><div class="steps">${steps||'<span class="step blocked">没有生成任务</span>'}</div></div><div class="summary">${esc(d.summary||'没有形成摘要，请查看各领域状态。')}</div><div class="toolbar"><label for="result-filter">显示领域</label><select id="result-filter"><option value="all">全部领域</option>${Object.entries(names).map(([key,label])=>`<option value="${key}">${label}</option>`).join('')}</select><span class="evidence-count">${evidenceCount} 条引用</span></div><div class="evidence-head"><h3>领域结果与证据</h3></div><div class="cards">${cards||'<div class="card">没有可展示结果。</div>'}</div><div class="warn">法律检索返回的是本地候选，不是适用结论；类案和流程内容为演示样例。请核对原文、现行版本、事实和适用范围。</div>`;root.classList.add('on');renderHistory();$('#result-filter').value=activeFilter;$('#result-filter').onchange=e=>{activeFilter=e.target.value;root.querySelectorAll('.card[data-domain]').forEach(c=>c.hidden=activeFilter!=='all'&&c.dataset.domain!==activeFilter)};$('#export-json').onclick=()=>download(`ju-li-${d.id}.json`,'application/json;charset=utf-8',JSON.stringify(d,null,2));$('#export-md').onclick=()=>download(`ju-li-${d.id}.md`,'text/markdown;charset=utf-8',markdownReport(d));$('#history-list').onclick=e=>{const button=e.target.closest('[data-index]');if(button){const item=history[Number(button.dataset.index)];if(item)render(item)}};$('#clear-history').onclick=()=>{history.splice(0);renderHistory()}}
-$('.example-list').addEventListener('click',e=>{if(e.target.classList.contains('example'))$('#question').value=e.target.textContent});$('#material').addEventListener('input',updateCount);$('#clear-material').onclick=()=>{$('#material').value='';$('#file').value='';inputFiles.splice(0);$('#file-note').textContent='可添加多个 .txt / .md，每个最大 1 MB';updateCount();renderFiles()};$('#file-list').onclick=e=>{const b=e.target.closest('[data-file-index]');if(b){inputFiles.splice(Number(b.dataset.fileIndex),1);renderFiles()}};$('#load-sample').onclick=async()=>{const b=$('#load-sample');b.disabled=true;try{const r=await fetch('/sample/采购合同示例.txt');if(!r.ok)throw Error('样例文件读取失败');$('#material').value=await r.text();$('#question').value='审阅采购合同延期交付责任，并查找民法典条文和类案。';$('#file').value='';inputFiles.splice(0);renderFiles();$('#file-note').textContent='已载入内置虚构采购合同';updateCount()}catch(e){$('#file-note').textContent=e.message}finally{b.disabled=false}};$('#file').onchange=async e=>{const selected=[...e.target.files];e.target.value='';let added=0;for(const f of selected){if(!/\.(txt|md)$/i.test(f.name)){ $('#file-note').textContent=`跳过不支持的文件：${f.name}`;continue}if(f.size>1024*1024){$('#file-note').textContent=`文件超过 1 MB，已跳过：${f.name}`;continue}try{inputFiles.push({name:f.name,text:await f.text()});added++}catch{$('#file-note').textContent=`无法读取：${f.name}`}}if(added)$('#file-note').textContent=`已添加 ${added} 个文本文件（仅本次页面内存）`;renderFiles()};$('#run').onclick=async()=>{const q=$('#question').value.trim();if(!q){$('#question').focus();return}if($('#material').value.length+inputFiles.reduce((n,f)=>n+f.text.length,0)>50000){$('#material').focus();$('#file-note').textContent='材料合计超过 50,000 字，请移除文件或分段提交';return}const material=combinedMaterial();const day=$('#as-of').value;if(day&&day>new Date().getFullYear()+'-'+String(new Date().getMonth()+1).padStart(2,'0')+'-'+String(new Date().getDate()).padStart(2,'0')){ $('#as-of').focus();return}const b=$('#run');b.disabled=true;b.textContent='执行中…';try{const response=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,scope:$('#scope').value,material,as_of:day})});const data=await response.json();if(!response.ok)throw Error(data.error||'请求失败');data.question=q;history.unshift(data);if(history.length>8)history.length=8;render(data)}catch(e){$('#empty').hidden=true;$('#result').className='result on';$('#result').innerHTML=`<div class="warn">请求未完成：${esc(e.message)}</div>`}finally{b.disabled=false;b.textContent='开始分析'}};
-</script>
-</body>
+      <section id="cases" hidden>
+        <div class="title">
+          <h1>案件与成员</h1>
+          <p class="muted">
+            只有案件负责人能更改成员权限。新增案件使用公共语料，案件 A 另含一份专用交接表。
+          </p>
+        </div>
+        <div class="layout">
+          <div class="sheet pad">
+            <form class="row" id="new-case">
+              <input
+                class="wide"
+                id="case-name"
+                placeholder="虚构案件名称"
+                aria-label="虚构案件名称"
+                maxlength="60"
+                required
+              /><button class="primary">新建</button>
+            </form>
+            <div class="line" id="case-list"></div>
+          </div>
+          <div id="members" class="sheet pad"></div>
+        </div>
+      </section>
+      <section id="audit" hidden>
+        <div class="title bar">
+          <h1>审计日志</h1>
+          <button id="audit-refresh">刷新事件</button>
+        </div>
+        <div class="sheet pad">
+          <p class="notice">最近 100 条事件。展开查看请求编号与事件信息，不展示问题或材料正文。</p>
+          <div id="events"></div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      仅供演示，不构成法律意见。请勿输入真实客户资料。法规需核对现行官方文本，类案为虚构示例，流程为模拟清单。
+    </footer>
+    <script>
+      'use strict';
+      const $ = (s) => document.querySelector(s);
+      const roles = { owner: '负责人', editor: '可编辑', viewer: '只读', lawyer: '律师', admin: '管理员' };
+      const names = { contract: '合同审阅', law: '法律法规', case: '虚构类案', procedure: '诉讼流程' };
+      const states = {
+        success: '完成',
+        failed: '失败',
+        partial: '部分返回',
+        no_evidence: '无证据',
+        blocked: '已阻断',
+        ok: '成功',
+        denied: '拒绝',
+      };
+      const example = '审阅采购合同延期交付责任，并查找民法典条文和类案。';
+      const base = '/api/v1';
+      const lengthOf = (value) => Array.from(value).length;
+      const escapeText = (value) =>
+        String(value ?? '').replace(
+          /[&<>"']/g,
+          (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
+        );
+      const h = escapeText;
+      const badge = (state) => `<span class="state ${h(state)}">${h(states[state] || state)}</span>`;
+      const option = (value, label) => `<option value="${h(value)}">${h(label)}</option>`;
+      const now = new Date();
+      $('#as-of').max = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+      let token = '',
+        me = null,
+        active = null,
+        files = [],
+        recent = [],
+        busy = false;
+      const label = (id) => (id ? me.cases.find((c) => c.id === id)?.name || '未授权案件' : '个人研究');
+      function error(message = '') {
+        $('#error').hidden = !message;
+        $('#error').textContent = message;
+      }
+      function act(fn) {
+        return async (event) => {
+          event?.preventDefault();
+          if (busy) return;
+          busy = true;
+          error();
+          try {
+            await fn(event);
+          } catch (e) {
+            error(
+              e.message === 'Failed to fetch' ? '无法连接本机服务，请确认启动窗口仍在运行。' : e.message,
+            );
+          } finally {
+            busy = false;
+          }
+        };
+      }
+      async function request(path, body) {
+        const options = { headers: { Authorization: 'Bearer ' + token } };
+        if (body !== undefined) {
+          options.method = 'POST';
+          options.headers['Content-Type'] = 'application/json';
+          options.body = JSON.stringify(body);
+        }
+        const response = await fetch(base + path, options);
+        const data = await response.json();
+        if (!response.ok) {
+          if (response.status === 401 && me) location.reload();
+          throw Error(`${data.error || '请求未完成'}（请求 ${data.request_id?.slice(0, 8) || '—'}）`);
+        }
+        return data;
+      }
+      async function checkHealth() {
+        try {
+          const response = await fetch('/api/health');
+          const health = await response.json();
+          if (!health.ok) throw Error();
+          $('#status').textContent =
+            `本地服务正常，已载入 ${health.documents} 条语料。刷新后需重新输入口令。`;
+          $('#mode').textContent =
+            `${health.mode === 'offline' ? '离线规则' : '本机模型可选'}　${health.documents} 条语料`;
+        } catch {
+          $('#status').textContent = '请通过 start.bat 或 python server.py --open 启动，不能双击网页运行。';
+        }
+      }
+      checkHealth();
+      function privacy() {
+        const id = $('#scope').value;
+        $('#privacy').textContent = !$('#save').checked
+          ? '未勾选时只保留操作审计，报告暂存在本页。'
+          : `问题和含摘录的报告将写入本机数据库，${id ? '该案件的成员都能读取。' : '仅当前身份可读取。'}`;
+      }
+      function fillCases() {
+        const old = $('#scope').value;
+        const choices = me.cases.map((c) => option(c.id, c.name)).join('');
+        $('#scope').innerHTML =
+          option('', '个人研究（公开资料）') +
+          me.cases
+            .filter((c) => c.role !== 'viewer')
+            .map((c) => option(c.id, c.name))
+            .join('');
+        if ([...$('#scope').options].some((o) => o.value === old)) $('#scope').value = old;
+        if ($('#scope').value !== old) $('#save').checked = false;
+        $('#archive-case').innerHTML = option('', '所有可见档案') + choices;
+        privacy();
+      }
+      $('#scope').onchange = () => {
+        $('#save').checked = false;
+        privacy();
+      };
+      $('#save').onchange = privacy;
+      $('#sign-in').onsubmit = act(async () => {
+        token = $('#token').value.trim();
+        $('#token').value = '';
+        try {
+          me = await request('/me');
+        } catch (e) {
+          token = '';
+          throw e;
+        }
+        $('nav').hidden = $('#account').hidden = false;
+        $('#login').hidden = true;
+        $('#identity').textContent = me.user.display_name;
+        $('#model-option').hidden = me.model === 'offline';
+        $('[data-view=audit]').hidden = me.user.role !== 'admin';
+        $('[data-view=work]').hidden = $('#new-case').hidden = me.user.role === 'viewer';
+        fillCases();
+        reset();
+        await show(me.user.role === 'viewer' ? 'archive' : 'work');
+      });
+      $('#logout').onclick = () => {
+        token = '';
+        location.reload();
+      };
+      async function show(view) {
+        for (const key of ['work', 'archive', 'cases', 'audit']) {
+          $('#' + key).hidden = key !== view;
+          $(`[data-view=${key}]`).setAttribute('aria-current', key === view);
+        }
+        if ($('#workspace').parentElement.id === 'replay') {
+          $('#work .layout').append($('#workspace'));
+          clearReport();
+        }
+        if (view === 'work') {
+          me.cases = (await request('/cases')).cases;
+          fillCases();
+        }
+        if (view === 'archive') {
+          me.cases = (await request('/cases')).cases;
+          fillCases();
+          await listRuns();
+        }
+        if (view === 'cases') await listCases();
+        if (view === 'audit') await audit();
+      }
+      $('nav').onclick = act(async (e) => {
+        if (e.target.dataset.view) await show(e.target.dataset.view);
+      });
+      function updateCount() {
+        const count = lengthOf($('#material').value) + files.reduce((n, f) => n + lengthOf(f.text), 0);
+        $('#char-count').textContent = count.toLocaleString('zh-CN') + ' / 50,000 字';
+        return count;
+      }
+      function drawFiles() {
+        $('#file-list').innerHTML = files
+          .map(
+            (f, i) =>
+              `<div class="bar"><span>${h(f.name)}　${lengthOf(f.text)} 字</span><button type="button" class="link" data-i="${i}">移除</button></div>`,
+          )
+          .join('');
+        updateCount();
+      }
+      function clearMaterial() {
+        $('#material').value = '';
+        $('#file').value = '';
+        files = [];
+        drawFiles();
+      }
+      function clearReport() {
+        active = null;
+        $('#result').hidden = true;
+        $('#empty').hidden = false;
+        for (const id of ['evidence', 'summary', 'flow', 'meta', 'run-q', 'model-note'])
+          $('#' + id).replaceChildren();
+        $('#find').value = '';
+      }
+      function reset() {
+        $('#research').reset();
+        $('#save').checked = $('#use-model').checked = false;
+        clearMaterial();
+        clearReport();
+        recent = [];
+        drawHistory();
+        privacy();
+        error();
+      }
+      $('#reset').onclick = () => {
+        if (!busy) reset();
+      };
+      $('#material').oninput = updateCount;
+      $('#clear-material').onclick = () => {
+        if (!busy) clearMaterial();
+      };
+      $('#file-list').onclick = (e) => {
+        if (!busy && e.target.dataset.i !== undefined) {
+          files.splice(Number(e.target.dataset.i), 1);
+          drawFiles();
+        }
+      };
+      $('#file').onchange = act(async (e) => {
+        const input = [...e.target.files];
+        e.target.value = '';
+        if (files.length + input.length > 8) throw Error('最多可添加 8 份附件。');
+        const added = [];
+        $('#inputs').disabled = true;
+        try {
+          for (const f of input) {
+            if (!/\.(txt|md)$/i.test(f.name) || f.size > 1048576 || lengthOf(f.name) > 200)
+              throw Error('请选择文件名不超过 200 字、每份不超过 1 MiB 的 TXT 或 Markdown 文件。');
+            let text;
+            try {
+              text = new TextDecoder('utf-8', { fatal: true }).decode(await f.arrayBuffer());
+            } catch {
+              throw Error('请先将文件另存为 UTF-8 文本。');
+            }
+            if (!text.trim() || text.includes('\0')) throw Error('该批文件含空白或非文本文件，未添加。');
+            added.push({ name: f.name, text });
+          }
+          if (updateCount() + added.reduce((n, f) => n + lengthOf(f.text), 0) > 50000)
+            throw Error('合计超过 5 万字，未添加本批文件。');
+          files.push(...added);
+          drawFiles();
+        } finally {
+          $('#inputs').disabled = false;
+        }
+      });
+      const examples = {
+        精确查条: '检索《民法典》第五百七十七条',
+        错误法源: '劳动合同法第 577 条',
+        交接表: '采购争议交接表',
+        庭前举证: '如何准备举证材料？',
+        延期交货: example,
+      };
+      for (const [title, question] of Object.entries(examples)) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = title;
+        b.onclick = () => {
+          $('#question').value = question;
+          $('#question').focus();
+        };
+        $('#examples').append(b);
+      }
+      async function sample() {
+        if (
+          ($('#material').value || files.length || $('#question').value) &&
+          !confirm('用示例替换当前问题与材料？')
+        )
+          return false;
+        $('#inputs').disabled = true;
+        try {
+          const response = await fetch('/sample/采购合同示例.txt');
+          if (!response.ok) throw Error('无法载入示例合同。');
+          const body = await response.text();
+          clearMaterial();
+          $('#material').value = body;
+          $('#question').value = example;
+          updateCount();
+          return true;
+        } finally {
+          $('#inputs').disabled = false;
+        }
+      }
+      $('#load-sample').onclick = act(sample);
+      $('#quick').onclick = act(async () => {
+        if (!(await sample())) return;
+        $('#scope').value = '';
+        $('#as-of').value = '';
+        $('#save').checked = $('#use-model').checked = false;
+        privacy();
+        await run();
+      });
+      async function run() {
+        const question = $('#question').value.trim();
+        if (!question || lengthOf(question) > 4000) throw Error('请输入 1 至 4000 字的问题。');
+        if (updateCount() > 50000) throw Error('材料合计超过 5 万字，请先分段。');
+        const payload = {
+          question,
+          material: $('#material').value,
+          files,
+          case_id: $('#scope').value || null,
+          as_of: $('#as-of').value,
+          archive: $('#save').checked,
+          use_model: $('#use-model').checked,
+        };
+        $('#inputs').disabled = true;
+        $('#run').textContent = '正在分析…';
+        try {
+          const data = (await request('/runs', payload)).run;
+          recent.unshift(data);
+          if (recent.length > 8) recent.pop();
+          drawHistory();
+          render(data);
+          $('#save').checked = $('#use-model').checked = false;
+          privacy();
+        } finally {
+          $('#inputs').disabled = false;
+          $('#run').textContent = '开始分析';
+        }
+      }
+      $('#research').onsubmit = act(run);
+      function drawHistory() {
+        $('#history').hidden = !recent.length;
+        $('#history-list').innerHTML = recent
+          .map(
+            (r, i) =>
+              `<button class="listrow" data-i="${i}">${h(r.question.slice(0, 40))}<small>${r.archived ? '已归档' : '临时'}</small></button>`,
+          )
+          .join('');
+      }
+      $('#history-list').onclick = (e) => {
+        const b = e.target.closest('button');
+        if (b && !busy) render(recent[+b.dataset.i]);
+      };
+      $('#clear-history').onclick = () => {
+        if (!busy) {
+          recent = [];
+          drawHistory();
+          clearReport();
+        }
+      };
+      function citation(c) {
+        if (c.domain === 'contract')
+          return `${c.document ? '文件 ' + c.document + ' · ' : ''}${c.title} / ${c.location}`;
+        return c.domain === 'law' ? c.title + c.location : c.title;
+      }
+      function render(d) {
+        active = d;
+        $('#empty').hidden = true;
+        $('#result').hidden = false;
+        $('#run-q').textContent = d.question;
+        $('#meta').textContent =
+          `${label(d.case_id)}　${d.archived ? '已归档' : '临时报告'}　检索日期 ${d.as_of}　${d.elapsed_ms} ms　#${d.id}`;
+        $('#flow').innerHTML = [...new Set(d.tasks.map((t) => t.stage))]
+          .sort()
+          .map((stage) => {
+            const tasks = d.tasks.filter((t) => t.stage === stage);
+            return `<div class="stage"><strong>阶段 ${stage}${tasks.length > 1 ? ' / 可并行' : ''}</strong>${tasks.map((t) => `<span>${h(names[t.agent])} ${badge(t.state)}</span>`).join('')}</div>`;
+          })
+          .join('');
+        $('#summary').textContent = d.summary;
+        $('#model-note').textContent =
+          {
+            ok: `本机模型建议优先核对：${d.model?.ids.join('、') || '无'}`,
+            fallback: '模型未能返回有效编号，已保留规则检索结果。',
+            skipped: '没有可供模型复核的证据。',
+          }[d.model?.state] || '';
+        $('#result-filter').innerHTML =
+          option('all', '全部领域') + d.tasks.map((t) => option(t.agent, names[t.agent])).join('');
+        $('#find').value = '';
+        evidence();
+        if (matchMedia('(max-width:820px)').matches || !$('#archive').hidden)
+          $('#workspace').scrollIntoView();
+      }
+      function evidence() {
+        const filter = $('#result-filter').value,
+          key = $('#find').value.trim().toLowerCase();
+        let count = 0;
+        const html = Object.values(active.results)
+          .map((x) => {
+            if (filter !== 'all' && filter !== x.agent) return '';
+            const refs = x.evidence.filter((c) =>
+              [c.id, citation(c), c.text, c.tags, c.note].join(' ').toLowerCase().includes(key),
+            );
+            count += refs.length;
+            if (key && !refs.length) return '';
+            const preferred = refs.find((c) => active.summary.includes(`[${c.id}]`)) || refs[0];
+            return `<section class="domain"><div class="bar"><h3>${h(x.name)}　${badge(x.state)}</h3><small>${h(x.tool)}</small></div>
+      <p class="muted">${h(x.summary)}</p>${refs
+        .map(
+          (c) => `<details class="cite" ${c === preferred || key ? 'open' : ''}>
+        <summary><span class="ref">${h(c.id)}</span>${h(citation(c))}</summary>
+        <blockquote>${h(c.text)}</blockquote><small>${c.domain === 'law' && c.url?.startsWith('https://') ? `<a href="${h(c.url)}" target="_blank" rel="noopener noreferrer">${h(c.source)}</a>` : h(c.source)}　${h(c.version)}</small>
+        <p class="note">${h(c.note)}</p>${c.ranking ? `<p class="trace">概念余弦 ${c.ranking.concept}　BM25 ${c.ranking.bm25}　RRF ${c.rrf}　排序分 ${c.ranking.score}（非概率）</p>` : ''}
+      </details>`,
+        )
+        .join('')}</section>`;
+          })
+          .join('');
+        $('#evidence').innerHTML = html || '<p class="notice">未找到匹配证据，请更换关键词或清除筛选。</p>';
+        $('#count').textContent = `${count} / ${active.sources.length} 条`;
+      }
+      $('#find').oninput = evidence;
+      $('#result-filter').onchange = evidence;
+      function markdown(d) {
+        const quote = (s) =>
+          String(s ?? '')
+            .replace(/[\\`*_{}\[\]<>#!|~]/g, '\\$&')
+            .replace(/\r?\n/g, '\n> ');
+        const out = [
+          '# 据理研究报告',
+          '',
+          `> ${quote(d.question)}`,
+          '',
+          `报告 ${d.id}　检索日期 ${d.as_of}　${quote(label(d.case_id))}`,
+          '',
+          `> ${quote(d.summary)}`,
+        ];
+        for (const t of d.tasks) {
+          const x = d.results[t.agent];
+          out.push(
+            '',
+            `## 阶段 ${t.stage}：${names[t.agent]}（${states[t.state]}）`,
+            '',
+            quote(x.summary),
+            '',
+            quote(x.tool),
+          );
+          for (const c of x.evidence)
+            out.push(
+              '',
+              `### ${quote(c.id)}　${quote(citation(c))}`,
+              '',
+              `> ${quote(c.text)}`,
+              '',
+              quote(c.source + ' ' + (c.version || '')),
+              c.domain === 'law' ? c.url || '' : '',
+              '',
+              quote(c.note),
+            );
+        }
+        return out
+          .concat('', '仅用于演示。类案为虚构示例，法规请核对现行官方文本，不构成法律意见。')
+          .join('\n');
+      }
+      function download(ext, body) {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(
+          new Blob([body], { type: ext === 'md' ? 'text/markdown;charset=utf-8' : 'application/json' }),
+        );
+        a.download = `ju-li-${active.id}.${ext}`;
+        document.body.append(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      }
+      $('#export-md').onclick = () => download('md', markdown(active));
+      $('#export-json').onclick = () => download('json', JSON.stringify(active, null, 2));
+      async function listRuns() {
+        const cid = $('#archive-case').value;
+        $('#runs').replaceChildren();
+        if ($('#workspace').parentElement.id === 'replay') {
+          $('#work .layout').append($('#workspace'));
+          clearReport();
+        }
+        const { runs } = await request(
+          '/runs?limit=100' + (cid ? '&case_id=' + encodeURIComponent(cid) : ''),
+        );
+        $('#runs').innerHTML =
+          runs
+            .map(
+              (r) =>
+                `<button class="listrow" data-id="${h(r.id)}"><span>${h(r.question.slice(0, 110))}<small>${h(label(r.case_id))}　${h(r.user_id)}　${new Date(r.created_at).toLocaleString('zh-CN')}　#${h(r.id)}</small></span>${badge(r.status)}</button>`,
+            )
+            .join('') || '<p class="notice">暂无归档。可由案件编辑者勾选“归档本次报告”并运行研究。</p>';
+      }
+      $('#refresh').onclick = $('#archive-case').onchange = act(listRuns);
+      $('#runs').onclick = act(async (e) => {
+        const b = e.target.closest('button');
+        if (!b) return;
+        const { run } = await request('/runs/' + encodeURIComponent(b.dataset.id));
+        $('#replay').append($('#workspace'));
+        render(run);
+      });
+      async function listCases(selected) {
+        me.cases = (await request('/cases')).cases;
+        fillCases();
+        $('#case-list').innerHTML =
+          me.cases
+            .map(
+              (c) =>
+                `<button class="listrow" data-id="${h(c.id)}">${h(c.name)}<small>${roles[c.role]}</small></button>`,
+            )
+            .join('') || '暂无可见案件';
+        await members(selected || me.cases[0]?.id);
+      }
+      async function members(id, change) {
+        const box = $('#members'),
+          c = me.cases.find((item) => item.id === id);
+        box.innerHTML = `<h2>${h(c?.name || '请选择案件')}</h2>`;
+        if (!c) return;
+        if (c.role !== 'owner') {
+          box.insertAdjacentHTML(
+            'beforeend',
+            `<p class="notice">当前权限：${roles[c.role]}。成员管理仅对负责人开放。</p>`,
+          );
+          return;
+        }
+        const data = await request(`/cases/${id}/members`, change);
+        box.dataset.case = id;
+        box.insertAdjacentHTML(
+          'beforeend',
+          '<p class="notice">更改立即生效。移除后不能再读取此案件的档案。</p>' +
+            data.members
+              .map(
+                (u) =>
+                  `<div class="listrow"><span>${h(u.display_name)}</span>${u.role === 'owner' ? '负责人' : `<select data-user="${h(u.id)}" aria-label="${h(u.display_name)}权限">${(u.account === 'viewer' ? ['remove', 'viewer'] : ['remove', 'viewer', 'editor']).map((v) => `<option value="${v}" ${(u.role || 'remove') === v ? 'selected' : ''}>${roles[v] || '无权限'}</option>`).join('')}</select>`}</div>`,
+              )
+              .join(''),
+        );
+      }
+      $('#case-list').onclick = act(async (e) => {
+        const b = e.target.closest('button');
+        if (b) await members(b.dataset.id);
+      });
+      $('#members').onchange = act(async (e) => {
+        await members($('#members').dataset.case, { user_id: e.target.dataset.user, role: e.target.value });
+      });
+      $('#new-case').onsubmit = act(async () => {
+        const data = await request('/cases', { name: $('#case-name').value });
+        $('#case-name').value = '';
+        await listCases(data.case.id);
+      });
+      async function audit() {
+        const { events } = await request('/audit');
+        const actions = {
+          'auth.check': '身份验证',
+          'case.create': '新建案件',
+          'case.member': '调整权限',
+          'run.create': '研究任务',
+          'run.read': '读取档案',
+          'access.check': '访问权限',
+        };
+        $('#events').innerHTML =
+          events
+            .map(
+              (e) =>
+                `<details><summary>${badge(e.outcome)}　${h(actions[e.action] || e.action)}　${h(e.user_id || '未登录')}　<small>${new Date(e.created_at).toLocaleString('zh-CN')}</small></summary><p class="trace">请求 ${h(e.request_id)}　案件 ${h(e.case_id || '—')}　对象 ${h(e.resource_id || '—')}</p><p class="muted">${h(JSON.stringify(e.metadata))}</p></details>`,
+            )
+            .join('') || '暂无事件';
+      }
+      $('#audit-refresh').onclick = act(audit);
+    </script>
+  </body>
 </html>

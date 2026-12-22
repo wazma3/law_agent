@@ -1,0 +1,10 @@
+**
+!server.py
+!agents.py
+!retrieval.py
+!index.html
+!app/
+!app/*.py
+!data/
+!data/corpus.json
+!data/采购合同示例.txt
