@@ -28,8 +28,9 @@
 
 - `server.py`：仅监听 `127.0.0.1:8765`，提供工作台静态页、样例合同和 `/api/analyze` JSON 接口。限制请求体和字段长度，并返回基础安全响应头。
 - `agents.py`：领域识别、合同文本线索定位、分阶段调度、失败和阻断状态处理。
-- `retrieval.py`：语料读取、法名与条号匹配、范围和日期过滤、混合召回及规则重排。
-- `index.html`：输入问题与文本、选择演示范围和资料日期、查看任务轨迹与证据、筛选领域、下载 JSON / Markdown 结果，并在当前页面内存中回看最多 8 条记录。
+- `retrieval.py`：语料 schema 校验、法名与条号匹配、范围和日期过滤、混合召回及规则重排。
+- `evaluate_retrieval.py`：对 `data/retrieval_eval.json` 的手工标注相关集计算 Precision@k、Recall@k 和 MRR。
+- `index.html`：输入问题、多个文本材料、演示范围和资料日期；查看任务轨迹与证据；筛选领域、下载 JSON / Markdown，并在当前页面内存中回看最多 8 条记录。
 - `data/corpus.json`：演示语料；每条记录带有领域、范围、来源、版本或虚构样例标记等字段。
 - `data/采购合同示例.txt`：虚构的采购合同文本。
 
@@ -61,4 +62,11 @@ Windows 10/11、Python 3.10+：双击 `start.bat`。macOS/Linux：运行 `python
 python -B -m unittest -v
 ```
 
-用例检查精确条号、缺失法条、日期过滤、混合检索、范围过滤、任务依赖和阻断、独立任务部分失败，以及 API 输入限制。它们不验证法律质量、真实权限安全、并发性能或生产可用性。
+运行固定相关性标签评测：
+
+```bash
+python -B evaluate_retrieval.py --k 5
+python -B evaluate_retrieval.py --k 5 --json
+```
+
+评测集只有 7 条人工标注演示查询；Precision@k、Recall@k 和 MRR 仅供检查样例行为，不代表生产效果。

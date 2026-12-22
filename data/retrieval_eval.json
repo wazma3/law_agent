@@ -1,0 +1,37 @@
+[
+  {
+    "query": "违约金太高可以减少吗",
+    "domain": "law",
+    "relevant_ids": ["MF585"]
+  },
+  {
+    "query": "对方拖欠货款怎么办",
+    "domain": "law",
+    "relevant_ids": ["MF579"]
+  },
+  {
+    "query": "诉讼时效多久",
+    "domain": "law",
+    "relevant_ids": ["MF188"]
+  },
+  {
+    "query": "晚交设备的类案",
+    "domain": "case",
+    "relevant_ids": ["C01", "C02"]
+  },
+  {
+    "query": "起诉前需要准备哪些材料",
+    "domain": "procedure",
+    "relevant_ids": ["P01"]
+  },
+  {
+    "query": "如何准备举证材料",
+    "domain": "procedure",
+    "relevant_ids": ["P02"]
+  },
+  {
+    "query": "上诉需要哪些材料",
+    "domain": "procedure",
+    "relevant_ids": ["P03"]
+  }
+]

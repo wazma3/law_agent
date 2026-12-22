@@ -1,5 +1,6 @@
 """本地工具层：结构化定位、概念余弦 + BM25、RRF 与规则精排。"""
 from collections import Counter, defaultdict
+from datetime import date
 from pathlib import Path
 import json
 import math
@@ -10,12 +11,49 @@ TOP, FUSED, K = 50, 30, 60
 
 
 def docs():
-    rows = json.loads((DATA / 'corpus.json').read_text('utf-8-sig'))
+    """Load and validate the demonstration corpus before it enters retrieval."""
+    path = DATA / 'corpus.json'
+    rows = json.loads(path.read_text('utf-8-sig'))
+    if not isinstance(rows, list):
+        raise ValueError('corpus.json: 顶层必须是列表')
+    required = {'id','domain','title','location','scope','source','text','tags','note'}
+    domains = {'law','case','procedure'}
+    scopes = {'public','demo_case_a'}
     ids = set()
-    for row in rows:
-        if row['id'] in ids or not row['text'] or not row['scope']:
-            raise ValueError('请检查语料的编号、正文及资料范围')
+    for index, row in enumerate(rows, 1):
+        where = f'corpus.json 第 {index} 条'
+        if not isinstance(row, dict):
+            raise ValueError(f'{where}: 每条记录必须是对象')
+        missing = required - row.keys()
+        if missing:
+            raise ValueError(f'{where}: 缺少字段 {", ".join(sorted(missing))}')
+        for key in required:
+            if not isinstance(row[key], str):
+                raise ValueError(f'{where}: 字段 {key} 必须是字符串')
+        if not all(row[k].strip() for k in ('id','domain','title','location','scope','source','text')):
+            raise ValueError(f'{where}: id/domain/title/location/scope/source/text 不能为空')
+        if row['id'] in ids:
+            raise ValueError(f'{where}: id 重复：{row["id"]}')
         ids.add(row['id'])
+        if row['domain'] not in domains:
+            raise ValueError(f'{where}: 未知领域 {row["domain"]}')
+        if row['scope'] not in scopes:
+            raise ValueError(f'{where}: 未知资料范围 {row["scope"]}')
+        for key in ('since','until'):
+            if key in row:
+                try:
+                    parsed = date.fromisoformat(row[key])
+                except (TypeError, ValueError):
+                    raise ValueError(f'{where}: {key} 必须使用 YYYY-MM-DD') from None
+                if parsed.isoformat() != row[key]:
+                    raise ValueError(f'{where}: {key} 必须使用 YYYY-MM-DD')
+        if 'since' in row and 'until' in row and row['since'] >= row['until']:
+            raise ValueError(f'{where}: since 必须早于 until')
+        if row['domain'] == 'law':
+            if not isinstance(row.get('article'), int) or row['article'] < 1:
+                raise ValueError(f'{where}: 法条记录需要正整数 article')
+            if not row.get('url','').startswith('https://'):
+                raise ValueError(f'{where}: 法条记录需要 HTTPS 来源 url')
     return rows
 
 
@@ -79,13 +117,18 @@ def rrf(rankings):
     return dict(sorted(total.items(), key=lambda pair: -pair[1])[:FUSED])
 
 
+def document_frequencies(bags):
+    """Return the number of documents containing each term, not term frequency."""
+    return Counter(word for bag in bags.values() for word in bag.keys())
+
+
 def search(query, rows, limit=5):
     """输入必须是已按域、范围和时间过滤的文档。"""
     by_id = {d['id']: d for d in rows}
     q, vector = terms(query), concepts(query)
     texts = {i:' '.join([d['title'], d['tags'], d['text']]) for i,d in by_id.items()}
     bags = {i:terms(t) for i,t in texts.items()}
-    df = Counter(word for b in bags.values() for word in b)
+    df = document_frequencies(bags)
     avg = sum(sum(b.values()) for b in bags.values()) / max(1,len(bags)) or 1
     dense, sparse, boost = {}, {}, {}
     for i, bag in bags.items():

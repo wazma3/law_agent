@@ -105,9 +105,23 @@
 
 每条结果保留检索轨迹。概念词组是可检视的规则，不冒充神经网络 embedding。
 
+### 可复现的检索评测
+
+仓库附有小型手工标注查询集，可本机运行：
+
+```bash
+python -B evaluate_retrieval.py --k 5
+```
+
+脚本输出每题命中情况，以及宏平均 Precision@k、Recall@k 和 MRR；加 `--json` 可输出机器可读结果。当前只有 7 个查询，指标只用于检查演示检索是否按预期工作，不代表生产质量或泛化表现。语料的 ID、领域、范围、日期和法条来源字段会在加载时校验，错误会指出记录序号。详情见 [`docs_检索评测.md`](docs_检索评测.md)。
+
+### 多文件材料输入
+
+可一次添加多个 `.txt` / `.md` 文件。页面显示文件名和字符数，可移除单个文件或全部清空；提交时每个文件会带文件名分隔线。所有材料仅存在于当前页面内存，并受总计 50,000 字限制。MVP 不解析 PDF / DOCX。
+
 ### 检索前的范围与日期过滤
 
-语料进入召回前先按 `domain`、`scope`、`since` 和 `until` 过滤。这样权限范围和时间条件参与检索路径，而不是只在生成结果后由页面遮挡。
+语料进入召回前先按 `domain`、`scope`、`since` 和 `until` 过滤。这样演示范围和时间条件参与检索路径，而不是只在生成结果后由页面遮挡。
 
 ### 输入和本地安全边界
 
@@ -146,13 +160,17 @@ python3 server.py
 ```text
 server.py                 本机 HTTP 服务、JSON API、请求限制和响应头
 agents.py                 主控路由、领域代理、依赖编排和状态处理
-retrieval.py              法条匹配、范围过滤、混合召回和规则重排
-index.html                工作台界面、输入交互、任务轨迹和证据卡片
+retrieval.py              法条匹配、范围过滤、混合召回、规则重排与语料校验
+evaluate_retrieval.py     固定标注集评测入口
+data/retrieval_eval.json  7 条离线评测查询及相关文档 ID
+index.html                工作台、多个文本材料、历史记录和结果导出
 data/corpus.json         17 条演示语料，含来源、版本和范围字段
 data/采购合同示例.txt    虚构采购合同，用于材料审阅演示
 test_mvp.py               确定性单机回归用例
 docs_项目说明.md          数据结构、流程、边界和测试说明
 docs_演示脚本.md          3 分钟面试演示脚本
+docs_检索评测.md          评测数据定义与指标解释
+.github/workflows/checks.yml  推送 / PR 自动测试
 assets/workbench-preview.svg  GitHub 页面预览图
 assets/architecture.svg       任务编排架构图
 ```
@@ -173,7 +191,9 @@ python -B -m unittest -v
 - 合同 → 法规 / 类案的依赖顺序；
 - 材料缺失、上游失败和独立领域部分失败；
 - RRF 公式、候选上限和输入体积限制；
-- JSON API 响应头、内容类型、日期和截断请求体校验。
+- API 响应头、内容类型、日期和截断请求体校验；
+- 语料 schema 与 ID/日期/来源字段校验；
+- 固定相关性标签评测指标范围。
 
 ## MVP 边界
 

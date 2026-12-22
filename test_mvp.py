@@ -6,7 +6,8 @@ import threading
 import unittest
 from urllib.parse import quote
 from agents import make_run
-from retrieval import DATA, rrf
+from retrieval import DATA, document_frequencies, docs, rrf, search, visible
+from evaluate_retrieval import evaluate
 from server import Handler, ThreadingHTTPServer
 
 SAMPLE = (DATA/'采购合同示例.txt').read_text(encoding='utf-8')
@@ -44,6 +45,35 @@ class Workflow(unittest.TestCase):
     def test_rrf(self):
         self.assertAlmostEqual(rrf([['X','Y'],['Y']])['Y'],1/62+1/61)
         self.assertEqual(len(rrf([list(range(60))])),30)
+
+    def test_document_frequency_counts_documents_not_repeats(self):
+        bags={'A':{'term':4,'other':1},'B':{'term':1},'C':{'third':1}}
+        self.assertEqual(document_frequencies(bags)['term'],2)
+        rows=[
+            {'id':'A','title':'','tags':'','text':'赔偿 损失 赔偿 损失'},
+            {'id':'B','title':'','tags':'','text':'赔偿 损失'},
+            {'id':'C','title':'','tags':'','text':'付款 货款'},
+        ]
+        results,_=search('赔偿损失',rows,3)
+        self.assertEqual(results[0]['id'],'A')
+
+    def test_evaluation_metrics_are_bounded(self):
+        report=evaluate(5)
+        self.assertEqual(report['queries'],7)
+        for key in ('macro_precision_at_k','macro_recall_at_k','mrr'):
+            self.assertGreaterEqual(report[key],0)
+            self.assertLessEqual(report[key],1)
+
+    def test_corpus_schema_validation(self):
+        rows=docs()
+        self.assertEqual(len(rows),17)
+        broken=[dict(rows[0])]
+        broken[0]['scope']='unknown'
+        from unittest.mock import patch
+        from retrieval import json as retrieval_json
+        with patch.object(retrieval_json,'loads',return_value=broken):
+            with self.assertRaisesRegex(ValueError,'未知资料范围'):
+                docs()
 
     def test_steps(self):
         for q,i in [('起诉前需要准备哪些材料','P01'),('如何准备举证材料','P02'),('上诉需要哪些材料','P03')]:
